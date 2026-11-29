@@ -1422,3 +1422,17 @@ rows A (`0.30 mm`) and B (`0.20 mm`) are loose. `clr_snug` is calibrated to
 | **Keyboard rake direction (`kbd_rake`)** | Non-structural (`kbd_h_max = 20.7` sets the pocket and rim); measuring keycap height at both ends with the case off settles only the estimated typing angle (`~6.46°` vs `~3.76°`). |
 | **Thermal testing / optional intake shroud** | Rear intake plenum is intentionally open; add a fan intake shroud only if measured load thermals show recirculation inside the lower plenum. |
 | **Final material shrinkage coupon** | Re-run `coupon_hinge.stl` with `shrink_xy` updated from PETG (`0.002`) before printing the full enclosure in ASA (`0.006`) or PA-CF (`0.003`). |
+
+---
+
+## License
+
+This project's case design, OpenSCAD sources, tooling scripts, generated models,
+and documentation are licensed under the **Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International** license
+([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); see
+[LICENSE](LICENSE)).
+
+Third-party hardware reference files documented in
+[reference/README.md](reference/README.md) are excluded from this repository
+and remain under their respective upstream licenses.
