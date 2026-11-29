@@ -1,0 +1,12 @@
+# External third-party CAD, drawings, and local renders (see reference/README.md)
+/reference/*
+!/reference/README.md
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# OS / editor artifacts
+.DS_Store
+*~
+*.swp
