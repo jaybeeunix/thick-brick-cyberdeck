@@ -10,13 +10,13 @@ Modelled parametrically in OpenSCAD. All real-world dimensions live in
 
 | Part | Size (mm) | Confidence |
 |---|---|---|
-| Framework 13 Mainboard | 226.9 x 104.83 | official CAD |
-| Framework 13 Battery (55Wh) | 240 x 83 x 6.25 | official drawing |
-| Framework 13 Hinge Kit (L+R) | 4.0 kg-f/cm, display hinge | official CAD |
-| TAODAN 360 torque hinge (L+R) | 0.3 N.m, 24 x 6.45 x 1.5 leaf, 4.15 closed leaf gap, 7.6 knuckle | measured |
-| Keychron K3 V2 | 306.25 x 116.5 x 20.7 tallest (bottom case removed) | measured |
-| Zhaocailin 12.3" 1920x720 | 308 x 132 x 12.15 (23.49 at bump), 671 g | measured |
-| Momentary tactile switch | 6.0 x 6.0 x 5.0 (incl. actuator), Y-aligned leads | measured |
+| [Framework 13 Mainboard](https://frame.work/products/refurbished-framework-laptop-13-mainboard-kit-amd-ryzen-ai-300-series?v=FRANTE0005R) | 226.9 x 104.83 | official CAD |
+| [Framework 13 Battery (55Wh)](https://frame.work/products/battery?v=FRANBBAT01R) | 240 x 83 x 6.25 | official drawing |
+| [Framework 13 Hinge Kit (L+R)](https://frame.work/products/display-hinge-kit?v=FRANFB0002) | 4.0 kg-f/cm, display hinge | official CAD |
+| [TAODAN 360 torque hinge (L+R)](https://link.amazon/B0gM5n74C) | 0.3 N.m, 24 x 6.45 x 1.5 leaf, 4.15 closed leaf gap, 7.6 knuckle | measured |
+| [Keychron K3 V2](https://link.amazon/B0299n7jQ) | 306.25 x 116.5 x 20.7 tallest (bottom case removed) | measured |
+| [Zhaocailin 12.3" 1920x720](https://link.amazon/B0gGu0QaB) | 308 x 132 x 12.15 (23.49 at bump), 671 g | measured |
+| [Momentary tactile switch](https://link.amazon/B0ca2FR4T) | 6.0 x 6.0 x 5.0 (incl. actuator), Y-aligned leads | measured |
 
 Printer: Snapmaker U1, 270 x 270 x 270 mm, 4 toolheads, PEI bed to 100 C.
 
