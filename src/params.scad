@@ -1447,11 +1447,12 @@ vent_top_clear_rail = vent_top_x[0] > -board_cav_x && vent_top_x[1] < board_cav_
 //           40 mm off-centre so each cover piece bridges the body's joint.
 //
 // v1's under-board splice plate is gone; nothing lives under the board now,
-// because there is no "under". A second spine bar at the top was drawn and
-// then dropped: the only solid ground up there is the 8 x 9.65 mm block above
-// the pack chamber, and threading a slot through it left 1 mm walls against
-// both the chamber and the cover rebate. The divider already crosses the seam
-// at that height and does the job without the thin sections.
+// because there is no "under". A second flat spine bar at the top was drawn and
+// then dropped: the only solid ground up there is the 8 x 9.65 mm rail above
+// the pack chamber, and threading a 12 mm bar slot through it left 1 mm walls
+// against both the chamber and the cover rebate. Instead, two Ø3.0 x 20 mm
+// steel dowel pins key the top seam without thin walls: one in that top
+// cover-flange rail and one in the centre-top divider stop block below it.
 // ---------------------------------------------------------------------------
 split_n         = 2;
 spine_slot      = [12.0, 6.0];           // bar cross-section, laid flat
@@ -1561,7 +1562,7 @@ div_pad_bot_x   = [[-65, -35], [35, 65]];
 div_pad_bot_z   = [pack_cav_z[0], 28.5];
 div_pad_top_x   = [[-115, -90], [98, 115]];
 div_pad_top_z   = [139.0, 147.0];
-div_pad_mid_x   = [-12, 12];
+div_pad_mid_x   = [-14, 14];                          // widened +/-12 -> +/-14 for 3.0 mm end walls past +/-11 dowel bore
 div_screw_xz    = [[-50, 25.0], [50, 25.0], [-102, 143.0], [106, 143.0]];
 div_screw       = cover_screw;                        // M3 countersunk
 div_insert_od   = cover_insert_od;                    // 4.2
@@ -1590,6 +1591,32 @@ bat_cradle_lo_z = [bat_z0 - clr_slip - bat_cradle_t, bat_z0 - clr_slip];
 bat_tabs_fit    = bat_tab_z_max < pack_cav_z[1] - 1.0
                   && min([for (s = bat_cradle_hi_segs) s[1] - s[0]]) >= 10.0;
 div_clears_mb   = div_pad_bot_z[1] < mb_z0 - 1.0 && div_pad_top_z[0] > mb_z1 + 1.0;
+
+// Top centreline alignment dowel pins (x = 0, reusing the BOM's Ø3.0 x 20 mm
+// steel dowels, Ø3.20 x 22.0 mm blind bores -> 11.0 mm per half):
+//   [0] top cover-flange rail above pack_cav_z[1] (y 16.15..25.80, z 155.35..165.75)
+//   [1] centre-top divider stop block div_pad_mid (y 0..16.15, z 139.0..147.0)
+body_dowel_d       = ks_rod_d + 0.20;                 // 3.20 bore for Ø3.0 steel pin (matches scr_dowel_d)
+body_dowel_span    = 22.0;                            // x = -11..+11 (1.0 mm axial margin/side on 20 mm pin)
+body_dowel_rail_yz = [(y_comp + (body_t - cover_t))/2,
+                      (pack_cav_z[1] + body_h)/2];    // [20.975, 160.55] -> 3.225 Y walls, 3.60 Z walls
+body_dowel_mid_yz  = [y_comp/2,
+                      (div_pad_top_z[0] + div_pad_top_z[1])/2]; // [8.075, 143.00] -> 6.475 Y walls, 2.40 Z walls
+body_dowel_yz      = [body_dowel_rail_yz, body_dowel_mid_yz];
+body_dowel_ok      = (body_dowel_rail_yz[0] - body_dowel_d/2 - y_comp) >= wall_t
+                     && ((body_t - cover_t) - (body_dowel_rail_yz[0] + body_dowel_d/2)) >= wall_t
+                     && (body_dowel_rail_yz[1] - body_dowel_d/2 - pack_cav_z[1]) >= wall_t
+                     && (body_h - (body_dowel_rail_yz[1] + body_dowel_d/2)) >= wall_t
+                     && (body_dowel_mid_yz[0] - body_dowel_d/2) >= wall_t
+                     && (y_comp - (body_dowel_mid_yz[0] + body_dowel_d/2)) >= wall_t
+                     && (body_dowel_mid_yz[1] - body_dowel_d/2 - div_pad_top_z[0]) >= wall_t - 0.01
+                     && (div_pad_top_z[1] - (body_dowel_mid_yz[1] + body_dowel_d/2)) >= wall_t - 0.01
+                     && (-div_pad_mid_x[0] - body_dowel_span/2) >= 2.5
+                     && ( div_pad_mid_x[1] - body_dowel_span/2) >= 2.5
+                     && div_pad_mid_x[1] <= duct_x_lo[0] - 5.0
+                     && div_pad_top_z[0] > vent_rear_z[1] + 2.0
+                     && min([for (p = cover_screw_xz) if (p[1] > 150) abs(p[0])])
+                        - cover_insert_od/2 - body_dowel_span/2 >= 5.0;
 
 // Top-right recessed power button (body_right, z = body_h, pressing -Z).
 // Sized for a 6.0 x 6.0 x 5.0 mm momentary tactile microswitch (5.0 mm height
@@ -1991,6 +2018,10 @@ echo(str("Body outer: ", body_outer_w, " x ", body_h, " mm  fits=",
          fits_bed(body_outer_w, body_h)));
 echo(str("Split into ", split_n, ": body piece ", body_piece_w, " x ", body_h,
          "  fits=", fits_bed(body_piece_w, body_h)));
+echo(str("Body top dowels: 2x Ø", ks_rod_d, "x20 (Ø", body_dowel_d, "x",
+         body_dowel_span, " bores) @ rail yz=", body_dowel_rail_yz,
+         ", mid pad yz=", body_dowel_mid_yz, " (pad x=", div_pad_mid_x,
+         ", ok=", body_dowel_ok, ")"));
 echo(str("Cover pieces ", cover_piece_w[0], " and ", cover_piece_w[1],
          " wide (seam staggered ", cover_seam_x, " off centre)  fits=",
          fits_bed(cover_piece_w[0], body_h) && fits_bed(cover_piece_w[1], body_h)));

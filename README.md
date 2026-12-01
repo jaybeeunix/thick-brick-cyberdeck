@@ -57,10 +57,10 @@ Printer: Snapmaker U1, 270 x 270 x 270 mm, 4 toolheads, PEI bed to 100 C.
 | Flat steel bar | `12 x 6 x 150` | 1 | `12.3 x 6.3 x 150.0` (`75 mm`/half) | Body bottom ledge centreline seam (`body_left` / `body_right`) |
 | Flat steel bar | `7 x 5 x 120` | 2 | `7.3 x 5.3 x 120.0` (`60 mm`/half) | Keyboard tray centreline seam (`tray_left` / `tray_right`, hinge end + palm rest) |
 | Steel dowel pin / rod | `Ø3.0 x 25` (`24–25`) | 2 | `Ø3.1` body cheeks (`25.8` span), `Ø3.4` legs | Kickstand foot pivots (`body_left` / `body_right`, inserted from `board_cav` into `4.0 mm` blind outboard pocket) |
-| Steel dowel pin | `Ø3.0 x 20` | 2 | `Ø3.2 x 22.0` (`11 mm`/half) | Screen housing bottom centreline alignment boss (`screen_left` / `screen_right`) |
+| Steel dowel pin | `Ø3.0 x 20` | 4 | `Ø3.2 x 22.0` (`11 mm`/half) | 2× Screen housing bottom centreline boss (`screen_left` / `screen_right`) + 2× Body top centreline seam (`body_left` / `body_right`: top cover-flange rail + centre divider stop block) |
 | Neodymium disc magnet ("Gridfinity") | `Ø5.95 x 1.75` (`6 x 2` nominal) | 4 | `Ø6.05 x 1.85` tight press-fit | Kickstand stowed retention (`body_left` / `body_right` slot ceilings + `body_kickstand` feet, 2 per foot at `y = 56.0`) |
 
-**Totals:** `3` flat steel bars + `4` `Ø3.0 mm` steel dowel pins + `4` `Ø5.95 x 1.75 mm` Gridfinity magnets (`11` pieces total).
+**Totals:** `3` flat steel bars + `6` `Ø3.0 mm` steel dowel pins + `4` `Ø5.95 x 1.75 mm` Gridfinity magnets (`13` pieces total).
 
 ## Reference material
 
@@ -776,21 +776,23 @@ flat-topped M2 WiFi boss (+1.49 mm above PCB top).
 
 **The seam got much easier.** In v1 the keyboard and board covered the whole
 interior and there was almost nothing on the centreline to bite on; the ties
-had to be improvised into two scraps of dead volume. Here three ties fall out
-of parts the design needs anyway:
+had to be improvised into two scraps of dead volume. Here four ties fall out
+of parts the design needs anyway (plus one pair of alignment dowels):
 
 | | Tie |
 |---|---|
 | Bottom | steel spine bar, 12 x 6 x 150, blind slot in the solid ledge - right where the keyboard hinge feeds torque into the seam |
+| Top | **2× `Ø3.0 × 20 mm` steel dowel pins** (`Ø3.20 × 22.0 mm` blind bores, `11.0 mm`/half, reusing the screen's BOM pins) in the top cover-flange rail (`y = 20.975, z = 160.55`) and the centre-top divider stop block (`y = 8.075, z = 143.00`, pad widened to `x = ±14 mm`) |
 | Middle | the **divider**, one piece 241.2 mm wide loaded from the front and bolted with 4 M3 screws across the seam onto integral stop pads |
 | Front | the **cover**, 16 countersunk M3 screws (`x = -100, -25, 25, 55, 100` top/bottom) flanking both the body seam (0) and its own seam (40) while clearing the top-outer hinge barrel corner notches (`|x| >= 108`), with flush rebated overlap flanges closing the left USB-C bays and right M.2 pocket |
 
 v1's under-board splice plate is gone; nothing lives under the board now,
-because there is no "under". A second spine bar at the top was drawn and then
-dropped - the only solid ground up there is the 8 x 9.65 mm block above the
-pack chamber, and threading a slot through it left 1 mm walls against both the
-chamber and the cover rebate. The divider already crosses the seam at that
-height.
+because there is no "under". A second flat spine bar at the top was drawn and
+then dropped - threading a 12 mm bar slot through the 8 x 9.65 mm top rail
+left 1 mm walls against both the chamber and the cover rebate - and was
+replaced by the two `Ø3.0 × 20 mm` alignment dowels (giving >= 3.2 mm walls
+in the top rail and >= 2.4 mm walls in the widened centre-top divider stop
+block).
 
 ### Print orientation
 
@@ -1270,7 +1272,7 @@ scr_a=90` swings the display up on its service hinge (`0..125 deg` clear).
 
 It only goes together one way, which is a good sign:
 
-1. Join the two body halves on the bottom steel spine bar.
+1. Join the two body halves on the bottom steel spine bar and the `2×` top `Ø3.0 × 20 mm` steel dowel pins (top cover rail + centre divider stop block).
 2. Press the 4 `Ø5.95 × 1.75 mm` magnets into the body slot ceilings and
    kickstand feet (checking opposing/attracting polarity on each side before
    seating), then place the feet into the underside slots and slide the steel
@@ -1363,7 +1365,7 @@ display hinge pockets, right-hand connected rear-open expansion bays with
 inboard support cradle, keyboard hinge mounts, 8 mm kickstand with inboard pin
 insertion, Gridfinity magnet retention, and finger pull notches/grab lips,
 exhaust duct and matched top grille, open-top keyboard cable trench with sealed
-front wall, split and spine bars. All **13 printable STLs** (12 case parts +
+front wall, split, top-seam `Ø3.0` dowel pins, and spine bars. All **13 printable STLs** (12 case parts +
 `coupon_hinge`) are manifold, single-shell, fit the 270 mm bed, and apply
 `shrink_scale`.
 

@@ -575,11 +575,18 @@ module hinge_mount_bores() {
 
 // ---------------------------------------------------------------------------
 // Split joint - see the long note in params.scad. One steel bar in the ledge,
-// the divider plate across the middle, the staggered cover across the front.
+// two top Ø3.0 dowel pins (top cover rail + centre divider pad), the divider
+// plate across the middle, and the staggered cover across the front.
 // ---------------------------------------------------------------------------
 module spine_bot() {
     translate([-spine_span/2, spine_bot_y[0], spine_bot_z[0]])
         cube([spine_span, spine_slot[0] + spine_clr, spine_slot[1] + spine_clr]);
+}
+
+module body_dowel_bores() {
+    for (yz = body_dowel_yz)
+        translate([-body_dowel_span/2, yz[0], yz[1]]) rotate([0, 90, 0])
+            cylinder(h = body_dowel_span, d = body_dowel_d, $fn = 24);
 }
 
 // ---------------------------------------------------------------------------
@@ -845,6 +852,7 @@ module body_whole() {
             div_bores();
             hinge_mount_bores();
             spine_bot();
+            body_dowel_bores();
             if (bay_cut_external) right_bay_pockets();
             for (sx = [-1, 1]) { ks_slot(sx); ks_pin_bore(sx); ks_mag_pocket(sx); ks_pull_notch(sx); }
             if (vents) { vents_rear(); vents_top(); }
@@ -926,6 +934,8 @@ echo(str("    leaf recess y ", kbd_recess_y, " z ", kbd_recess_z, ", ",
          " clear=", kbd_pad_clear));
 echo(str("  spine bar y ", spine_bot_y, " z ", spine_bot_z, ", ",
          spine_span/2, " mm into each half"));
+echo(str("  top dowels Ø", body_dowel_d, "x", body_dowel_span,
+         " @ yz ", body_dowel_yz, ", pad x ", div_pad_mid_x));
 echo(str("  halves are named AS THE MACHINE FACES YOU: left = case +x,",
          " carries the keyboard cable channel; right = case -x, carries",
          " the M.2 pocket and stepped expansion bays"));
