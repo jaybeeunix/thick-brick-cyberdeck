@@ -705,10 +705,12 @@ cross the full 308 mm of panel to get here. So: connector at case `x +65.25`,
 **Option A crossing (modelled):** instead of pinching across the 1 mm closed
 gap mid-back, the cable climbs inside the screen's left void and crosses just
 below the left hinge barrel (`z 138.5..152.5`, leaving `3.8 mm` below the barrel
-at `z 156.28`) through aligned vertical rounded slots — `10.5 x 14.0 mm` in
-`screen_left` (`x 110.5..121.0`) and `9.5 x 14.0 mm` in `cover_left` (`x
-111.0..120.5`, clearing adjacent cover CSK screws by `>= 12.9 mm` with a 2.0 mm
-top bridge below the barrel corner notch) — then passes into `board_cav` through
+at `z 156.28`) through an aligned `10.5 x 14.0 mm` vertical rounded slot in
+`screen_left` (`x 110.5..121.0`) and an open-top `9.5 mm` rounded-bottom U-notch
+in `cover_left` (`x 111.0..120.5, z 138.5..154.5`, opening upward into the
+barrel corner notch so `cover_left` can be removed without unplugging the cable
+while keeping `>= 9.0 mm` clearance to adjacent cover CSK screws) — then passes
+into `board_cav` through
 an open top-left corner notch in `divider` (`x 111.0..120.6, z 140.0..154.95`,
 `9.6 x 14.95 mm`, clearing the `(106, 143)` M3 CSK rim by `2.0 mm`).
 
@@ -932,9 +934,10 @@ outer tray face sealed) and open-top tray trough. Prints upward with zero overha
 
 **Display: modelled (Option A).** Upper-left bay at `x +113.45, z 114.01`,
 up the clear strip through `divider`'s open top-left corner notch
-(`x 111.0..120.6, z 140.0..154.95`, `9.6 x 14.95 mm`), straight across aligned vertical slots in
-`cover_left` (`9.5 x 14.0 mm` at `x 111.0..120.5, z 138.5..152.5`) and
-`screen_left` (`10.5 x 14.0 mm` at `x 110.5..121.0, z 138.5..152.5`) just below
+(`x 111.0..120.6, z 140.0..154.95`, `9.6 x 14.95 mm`), straight across
+`cover_left`'s open-top U-notch (`9.5 mm` wide at `x 111.0..120.5, z 138.5..154.5`)
+and `screen_left`'s vertical slot (`10.5 x 14.0 mm` at `x 110.5..121.0, z 138.5..152.5`)
+just below
 the left hinge barrel, and into the `88.75 x 46.675 x 11.34 mm` void beside
 the bump to plug straight into the panel (`x +65.25, z 78.025`).
 
@@ -1280,8 +1283,9 @@ It only goes together one way, which is a good sign:
    notch and bolts onto the 4 stop pads with countersunk M3 screws; route the
    battery cable through the divider slot to `BATTERY CONN`.
 5. Pack seats in the divider's cradle rails.
-6. Feed the free display USB-C plug through `cover_left`'s vertical slot and
-   bolt `cover_left` onto the flange. On the top-right (`body_right`), drop
+6. Slip `cover_left`'s open-top U-notch over the display USB-C cable (no
+   unplugging required to remove or install) and bolt `cover_left` onto the
+   flange. On the top-right (`body_right`), drop
    `body_pwr_cap.stl` up through the top bore, slide in the wired
    `6 x 6 x 5 mm` switch with its two Y-aligned leads passing down through the
    continuous backstop/flange slot into `board_cav`, slide `body_pwr_retainer.stl` in front of it, and
@@ -1353,7 +1357,7 @@ WiFi boss and axis-corrected M.2 pocket), open mainboard/pack chambers,
 front-bolted divider (with battery cable slot at `x [67, 111]`, `9.6 × 14.95 mm`
 top-left display cable notch, and segmented cradle rails clearing the bottom ear,
 cable, and four top tabs), staggered 16-screw cover (with barrel corner notches
-and left display USB-C slot), top-right recessed power button (`body_pwr_cap`,
+and open-top left display USB-C notch), top-right recessed power button (`body_pwr_cap`,
 `body_pwr_retainer`, and `body_right` pocket/backstop), stepped STEP-traced
 display hinge pockets, right-hand connected rear-open expansion bays with
 inboard support cradle, keyboard hinge mounts, 8 mm kickstand with inboard pin

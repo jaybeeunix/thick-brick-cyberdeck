@@ -662,7 +662,7 @@ module vents_top() {
 // Front cover. Also the surface the display lands on when folded shut, so the
 // screws are countersunk - a proud screw head against the panel's back is a
 // scratch waiting to happen. Top-outer corners notch round the hinge barrel;
-// left cover carries the Option A display USB-C pass-through slot.
+// left cover carries the Option A display USB-C pass-through notch.
 module cover_plate() {
     dw = disp_pass_x[1] - disp_pass_x[0];
     dx = (disp_pass_x[0] + disp_pass_x[1])/2;
@@ -682,9 +682,13 @@ module cover_plate() {
         for (sx = [-1, 1])
             sx_box([scr_knuckle_x[0], cover_x + 1.0], body_t - cover_t - eps,
                    body_t + eps, scr_shaft_z0, body_h + eps, sx);
-        hull() for (z = [disp_pass_z[0] + dw/2, disp_pass_z[1] - dw/2])
-            translate([dx, body_t - cover_t - eps, z]) rotate([-90, 0, 0])
-                cylinder(h = cover_t + 2*eps, d = dw, $fn = 32);
+        hull() {
+            translate([dx, body_t - cover_t - eps, disp_pass_z[0] + dw/2])
+                rotate([-90, 0, 0])
+                    cylinder(h = cover_t + 2*eps, d = dw, $fn = 32);
+            translate([disp_pass_x[0], body_t - cover_t - eps, scr_shaft_z0 + 1.0])
+                cube([dw, cover_t + 2*eps, 1.0]);
+        }
     }
 }
 

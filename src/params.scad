@@ -1736,7 +1736,7 @@ scr_brl_out_y1  = 32.80;
 scr_brl_out_z0  = 158.20;
 
 // Option A display USB-C cable crossing (LEFT +X side only, below left hinge barrel)
-disp_pass_x       = [111.0, 120.5];                   // 9.5 x 14.0 mm vertical slot in cover_left
+disp_pass_x       = [111.0, 120.5];                   // 9.5 mm open-top vertical notch in cover_left (z 138.5..scr_shaft_z0)
 disp_pass_scr_x   = [110.5, 121.0];                   // 10.5 x 14.0 mm vertical slot in screen_left
 disp_pass_z       = [138.5, 152.5];                   // keeps Ø5 cable 3.8 mm below barrel z=156.28
 disp_div_notch_x  = [111.0, pack_cav_x + 1.0];        // open top-left corner notch in divider (9.6 x 14.95 mm)
@@ -1748,7 +1748,7 @@ disp_pass_ok      = (disp_pass_z[1] - disp_pass_z[0]) >= 12.5
                     && disp_pass_scr_x[1] < 124.9
                     && min([for (p = cover_screw_xz)
                             let (cx = max(disp_pass_x[0], min(p[0], disp_pass_x[1])),
-                                 cz = max(disp_pass_z[0], min(p[1], disp_pass_z[1])))
+                                 cz = max(disp_pass_z[0], min(p[1], scr_shaft_z0)))
                             norm([p[0] - cx, p[1] - cz])]) > cover_screw + 4.0
                     && disp_div_notch_z[0] > bat_cradle_hi_z[1] + 5.0
                     && min([for (p = div_screw_xz)
@@ -1763,7 +1763,7 @@ cover_screws_clear_left = min([
             c_hi   = (p[1] < left_bay_pocket_z[1][0]) ? left_bay_pocket_z[1][0] - p[1] :
                      (p[1] > left_bay_pocket_z[1][1]) ? p[1] - left_bay_pocket_z[1][1] : -1,
             dw     = disp_pass_x[1] - disp_pass_x[0],
-            cz     = max(disp_pass_z[0] + dw/2, min(p[1], disp_pass_z[1] - dw/2)),
+            cz     = max(disp_pass_z[0] + dw/2, min(p[1], scr_shaft_z0)),
             c_disp = norm([p[0] - (disp_pass_x[0] + dw/2), p[1] - cz]) - dw/2)
         min(c_flip, c_lo, c_hi, c_disp)
 ]) > cover_insert_od/2 + 2.0;
@@ -2050,8 +2050,9 @@ echo(str("  panel pocket ", scr_panel_w, " x ", scr_panel_h, " (r=", scr_panel_r
 echo(str("  hinge lands y=", scr_hinge_land_a_y, "/", scr_hinge_land_b_y,
          " (L/R symmetric), holes=", scr_hinge_holes, " skin_ok=", scr_hinge_skin_ok));
 echo(str("  display Option A crossing (left +x): screen x=", disp_pass_scr_x,
-         ", cover x=", disp_pass_x, ", z=", disp_pass_z, ", divider=",
-         disp_div_notch_x, " x ", disp_div_notch_z, " pass_ok=", disp_pass_ok));
+         " z=", disp_pass_z, ", cover notch x=", disp_pass_x, " z=",
+         [disp_pass_z[0], scr_shaft_z0], ", divider=", disp_div_notch_x,
+         " x ", disp_div_notch_z, " pass_ok=", disp_pass_ok));
 echo(str("Keyboard tray ", kbd_tray_w, " x ", kbd_tray_h, " x ", kbd_tray_t,
          "  piece ", kbd_tray_w/2, "  fits=", fits_bed(kbd_tray_w/2, kbd_tray_h)));
 echo(str("  keyboard pocket z ", kbd_z0, "..", kbd_z1, " (hinge bosses to ",
