@@ -758,7 +758,7 @@ so no joint carries hinge torque.
 | Divider | 241.7 x 133.2 x 7.5 | yes, one piece (incl. cradle rails) |
 | Kickstand foot | 8.0 x 67.6 x 16.0 | yes, print two on edge |
 | Power button cap | 7.8 x 7.8 x 3.15 | yes, print upright on brim |
-| Power button retainer | 8.0 x 6.3 x 13.1 | yes, print on front face |
+| Power button retainer | 8.5 x 6.5 x 13.1 | yes, print on front face |
 | Tray half | 156.7 x 152.5 x 23.1 | yes |
 | Screen left | 160.7 x 137.1 x 27.4 | yes (incl. 4 mm top Y-lap tab) |
 | Screen right | 156.7 x 137.1 x 27.4 | yes |
@@ -918,9 +918,11 @@ switch space above the `z = 156.70` shelf) and lifts into a `Ø6.50 mm` bore wit
 `1.0 mm x 45°` finger dish, sitting `0.70 mm` sub-flush while pressing the switch
 against a `2.40 mm`-thick solid printed backstop shelf (`z = 156.70`) slotted
 (`3.00 mm`) continuously into `board_cav`. A stepped front-loading retainer plug
-(`body_pwr_retainer.stl`) slides along the `1.35 mm` top-flange floor ledges
+(`body_pwr_retainer.stl`, tightened to `8.20 × 6.45 mm` body with four tapered
+`±X` side friction ribs reaching `8.44 mm` and a top-front (cap-side) inward
+hook pocket for pulling straight out (`+Y`)) slides along the `1.35 mm` top-flange floor ledges
 above `pack_cav_z[1]` (`z = 155.35`), traps the switch body while clearing the
-cap brim, and locks positively behind `cover_right` without glue or
+cap brim, and stays seated on its own while locking positively behind `cover_right` without glue or
 modifications to `divider` or `cover_right`.
 
 ### 2. Cable routing - keyboard and display both done

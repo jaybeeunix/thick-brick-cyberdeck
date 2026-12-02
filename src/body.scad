@@ -797,14 +797,58 @@ module pwr_cap() {
 }
 
 // Front-loading stepped retainer plug trapping the 6x6x5 switch behind cover_right.
-// Prints standing on its flat front face (y = pwr_ret_y1 -> z = 0) with zero overhangs.
+// Prints standing on its flat front face (y = pwr_ret_y1 -> z = 0) with zero overhangs;
+// four tapered side friction ribs grip the 8.40 mm channel walls and a top-front
+// (cap-side) inward hook recess lets a small flathead or tweezers pull it straight out (+Y).
+module pwr_ret_rib(sx, zc) {
+    x_wall = pwr_x + sx * pwr_ret_w/2;
+    x_in   = x_wall - sx * boss_sink;
+    x_out  = x_wall + sx * pwr_ret_rib_h;
+    hull() {
+        translate([min(x_in, x_wall), pwr_ret_rib_y0, zc - pwr_ret_rib_w/2])
+            cube([boss_sink, pwr_ret_rib_y1 - pwr_ret_rib_y0, pwr_ret_rib_w]);
+        translate([min(x_in, x_out), pwr_ret_rib_y0 + pwr_ret_rib_lead,
+                   zc - pwr_ret_rib_flat/2])
+            cube([boss_sink + pwr_ret_rib_h,
+                  pwr_ret_rib_y1 - pwr_ret_rib_y0 - pwr_ret_rib_lead - pwr_ret_rib_tail,
+                  pwr_ret_rib_flat]);
+    }
+}
+
+// Support-free top-front (cap-side) inward hook recess for +Y pull-out away
+// from the switch/cap combo (45-deg rear ramp when printed on y = pwr_ret_y1).
+module pwr_ret_pull_pocket() {
+    z_mouth = pwr_ret_z1 - pwr_ret_pull_mouth;
+    z_floor = z_mouth - pwr_ret_pull_hook;
+    y_lip   = pwr_ret_y1 - pwr_ret_pull_lip;
+    y_back  = y_lip - pwr_ret_pull_gap;
+    y_ramp  = y_back - (pwr_ret_z1 - z_floor);
+    translate([pwr_x - pwr_ret_pull_w/2, 0, 0]) rotate([90, 0, 90])
+        linear_extrude(pwr_ret_pull_w)
+            polygon(points = [
+                [pwr_ret_y1 + eps, pwr_ret_z1 + eps],
+                [pwr_ret_y1 + eps, z_mouth],
+                [y_lip,            z_mouth],
+                [y_lip,            z_floor],
+                [y_back,           z_floor],
+                [y_ramp,           pwr_ret_z1 + eps]
+            ]);
+}
+
 module pwr_retainer_local() {
-    translate([pwr_x - pwr_ret_w/2, pwr_ret_y0_lo, pwr_ret_z0])
-        cube([pwr_ret_w, pwr_ret_y1 - pwr_ret_y0_lo,
-              pwr_ret_z_mid - pwr_ret_z0 + eps]);
-    translate([pwr_x - pwr_ret_w/2, pwr_ret_y0_hi, pwr_ret_z_mid])
-        cube([pwr_ret_w, pwr_ret_y1 - pwr_ret_y0_hi,
-              pwr_ret_z1 - pwr_ret_z_mid]);
+    difference() {
+        union() {
+            translate([pwr_x - pwr_ret_w/2, pwr_ret_y0_lo, pwr_ret_z0])
+                cube([pwr_ret_w, pwr_ret_y1 - pwr_ret_y0_lo,
+                      pwr_ret_z_mid - pwr_ret_z0 + eps]);
+            translate([pwr_x - pwr_ret_w/2, pwr_ret_y0_hi, pwr_ret_z_mid])
+                cube([pwr_ret_w, pwr_ret_y1 - pwr_ret_y0_hi,
+                      pwr_ret_z1 - pwr_ret_z_mid]);
+            for (sx = [-1, 1], zc = pwr_ret_rib_zs)
+                pwr_ret_rib(sx, zc);
+        }
+        pwr_ret_pull_pocket();
+    }
 }
 module pwr_retainer() {
     rotate([-90, 0, 0])

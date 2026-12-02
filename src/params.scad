@@ -1652,14 +1652,28 @@ pwr_chan_w         = pwr_cap_brim_d + 0.60;       // 8.40 upper channel & brim p
 pwr_cradle_w       = pwr_chan_w + 2*2.30;         // 13.00 cradle outer width (2.30 walls)
 pwr_cap_load_clr   = 1.20;                        // vertical slip clearance when sliding cap in horizontally
 pwr_brim_floor_z   = (body_h - wall_t) - pwr_cap_h - pwr_cap_load_clr; // 159.00 (4.35 chan vs 3.15 cap; 2.30 switch walls)
-pwr_ret_clr        = 0.20;                        // retainer plug clearance per face
-pwr_ret_w          = pwr_chan_w - 2*pwr_ret_clr;  // 8.00 retainer width (2.50/side on 156.70 flange ledges)
+pwr_ret_clr        = 0.20;                        // front face clearance behind cover_right (y depth)
+pwr_ret_fit_clr    = clr_snug;                    // 0.10 per-side X/Z body fit clearance (was 0.20 -> loose)
+pwr_ret_w          = pwr_chan_w - 2*pwr_ret_fit_clr; // 8.20 retainer body width (2.60/side on 156.70 ledges)
 pwr_ret_y0_lo      = pwr_y + pwr_pkt_w/2 + 0.10;  // 12.55 lower nose traps 6.0 switch (y=6.05..12.45)
 pwr_ret_y0_hi      = pwr_y + pwr_cap_brim_d/2 + 0.40; // 13.55 upper step clears Ø7.8 cap brim (y<=13.15)
 pwr_ret_y1         = body_t - cover_t - pwr_ret_clr;  // 25.60 clears cover_right (25.80)
-pwr_ret_z0         = pwr_sw_z0 + 0.15;            // 156.85 clears 156.70 ledges & divider (154.95)
-pwr_ret_z_mid      = pwr_cap_brim_z0 - 1.10;      // 160.80 (1.10 below resting cap brim, 0.90 below 5.0 switch; 3.95 switch nose)
-pwr_ret_z1         = body_h - wall_t - 0.25;      // 163.10 clears top wall underside (163.35)
+pwr_ret_z0         = pwr_sw_z0 + pwr_ret_fit_clr; // 156.80 clears 156.70 ledges & divider (154.95)
+pwr_ret_z_mid      = pwr_cap_brim_z0 - 1.10;      // 160.80 (1.10 below resting cap brim, 0.90 below 5.0 switch)
+pwr_ret_z1         = body_h - wall_t - pwr_ret_fit_clr; // 163.25 clears top wall underside (163.35)
+pwr_ret_rib_h      = pwr_ret_fit_clr + 0.02;      // 0.12 side rib height -> 8.44 crest (+0.02/side crush in 8.40 slot)
+pwr_ret_rib_w      = 1.20;                        // rib base width in Z
+pwr_ret_rib_flat   = 0.40;                        // rib flat crest width in Z (1 nozzle width)
+pwr_ret_rib_y0     = pwr_ret_y0_hi + 0.95;        // 14.50 starts back of upper step for self-aligning entry
+pwr_ret_rib_y1     = pwr_ret_y1 - 0.20;           // 25.40 stops 0.20 above bed face (avoids elephant's foot)
+pwr_ret_rib_lead   = 2.50;                        // 2.7 deg lead-in ramp (14.50..17.00, zero overhang)
+pwr_ret_rib_tail   = 1.00;                        // 6.8 deg front taper (24.40..25.40, zero overhang; 7.40 grip)
+pwr_ret_rib_zs     = [pwr_ret_z0 + 1.50, pwr_ret_z1 - 1.20]; // [158.30, 162.05] one pair per step
+pwr_ret_pull_w     = 4.00;                        // top-front extraction hook pocket width (2.10 solid cheeks/side)
+pwr_ret_pull_mouth = 1.40;                        // entry mouth height below z1 (1.50 clear to ceiling)
+pwr_ret_pull_lip   = 1.20;                        // front catch lip thickness in Y (6 print layers)
+pwr_ret_pull_hook  = 1.20;                        // vertical -Y catch face depth behind lip
+pwr_ret_pull_gap   = 1.60;                        // pocket floor length in Y behind lip for driver/tweezers tip
 pwr_btn_ok         = pwr_x - pwr_cradle_w/2 > div_pad_top_x[0][1] + 5.0
                      && pwr_x + pwr_cradle_w/2 < div_pad_mid_x[0] - 5.0
                      && pwr_x - pwr_cradle_w/2 > -scr_knuckle_x[0] + 5.0
@@ -1673,6 +1687,19 @@ pwr_btn_ok         = pwr_x - pwr_cradle_w/2 > div_pad_top_x[0][1] + 5.0
                      && pwr_sw_z0 >= pack_cav_z[1] + 1.2
                      && (pwr_sw_w - pwr_lead_w)/2 >= 1.2
                      && (pwr_ret_w - pwr_lead_w)/2 >= 2.0
+                     && pwr_ret_w < pwr_chan_w - 0.15
+                     && pwr_ret_w + 2*pwr_ret_rib_h <= pwr_chan_w + 0.08
+                     && pwr_ret_rib_y0 > pwr_ret_y0_hi + 0.5
+                     && pwr_ret_rib_y1 < pwr_ret_y1
+                     && (pwr_ret_rib_y1 - pwr_ret_rib_y0) > (pwr_ret_rib_lead + pwr_ret_rib_tail + 2.0)
+                     && pwr_ret_rib_zs[0] - pwr_ret_rib_w/2 >= pwr_ret_z0 + 0.5
+                     && pwr_ret_rib_zs[0] + pwr_ret_rib_w/2 <= pwr_ret_z_mid - 0.5
+                     && pwr_ret_rib_zs[1] - pwr_ret_rib_w/2 >= pwr_ret_z_mid + 0.4
+                     && pwr_ret_rib_zs[1] + pwr_ret_rib_w/2 <= pwr_ret_z1 - 0.4
+                     && (pwr_ret_w - pwr_ret_pull_w)/2 >= 2.0
+                     && pwr_ret_z1 - (pwr_ret_pull_mouth + pwr_ret_pull_hook) >= pwr_ret_z0 + 3.0
+                     && pwr_ret_y1 - pwr_ret_pull_lip - pwr_ret_pull_gap
+                        - (pwr_ret_pull_mouth + pwr_ret_pull_hook) >= pwr_ret_y0_hi + 4.0
                      && (body_h - wall_t) - pwr_brim_floor_z >= pwr_cap_h + 0.99
                      && pwr_brim_floor_z - pwr_sw_z0 >= 2.2
                      && pwr_ret_z_mid <= pwr_cap_brim_z0 - 0.8;
