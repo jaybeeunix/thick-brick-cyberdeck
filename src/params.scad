@@ -257,6 +257,10 @@ wifi_boss_bore_d = 4.0;
 mb_bat_conn_x   = [-102.95, -79.25];     // [FW-DXF] board coords
 mb_bat_conn_y   = [-26.00,  -17.80];     // [FW-DXF] board coords
 
+// Onboard momentary tact power switch (Dawning TST71A-N-220-S017, 2.0x3.0x0.6 mm,
+// Ø0.85 actuator), [FW-DXF] sheets 1 & 4 (8.55 left, 2.34 above top-right M2.5 boss).
+mb_pwr_sw       = [101.95, 74.19];       // [FW-DXF] board coords
+
 // ---------------------------------------------------------------------------
 // Framework Laptop 13 Battery (55Wh, FWKNAQ9)
 // Source: Framework-Laptop-13/Battery/fw_13_5inch_battery.pdf
@@ -284,10 +288,10 @@ bat_tab_protrude = 5.5;                        // [FW-STEP/DXF] protrusion past 
 bat_divider_t   = 2.0;
 
 // Where the pack sits over the board, measured from the board's BOTTOM edge.
-// Set to 8.0 so the battery's bottom-centre mounting ear (12.1 mm past the
-// 83 mm envelope) clears the bottom of pack_cav cleanly. The remaining
-// 13.83 mm at the top keeps the pack well out of the heatsink/exhaust band.
-bat_over_mb_z   = 8.0;
+// Set to 4.5 to lower the pack 3.5 mm for extra battery cable slack while
+// keeping 1.21 mm clearance under the bottom-centre mounting ear (12.1 mm past
+// 83 MAX edge) inside pack_cav, leaving 17.33 mm uncovered at the top.
+bat_over_mb_z   = 4.5;
 
 // ---------------------------------------------------------------------------
 // Framework Laptop 13 Hinges (L + R, AM3BA000100)
@@ -948,8 +952,10 @@ bat_z1          = bat_z0 + bat_size[1];
 bat_over_fan_clear = mb_z1 - bat_z1;   // board height left uncovered at the top
 bat_conn_cx     = mb_cx_range(mb_bat_conn_x[0], mb_bat_conn_x[1]); // [+79.25, +102.95]
 bat_conn_cz     = [mb_z(mb_bat_conn_y[0]), mb_z(mb_bat_conn_y[1])]; // [31.46, 39.66]
+emerg_pwr_cx    = mb_cx(mb_pwr_sw[0]);   // -101.95 (right side, cover_right)
+emerg_pwr_cz    = mb_z(mb_pwr_sw[1]);    //  131.65 (above battery & top tabs)
 bat_ear_z_min   = bat_z0 - bat_ear_protrude;
-bat_tab_z_max   = bat_z1 + bat_tab_protrude;   // 126.96, tip of top retention tabs
+bat_tab_z_max   = bat_z1 + bat_tab_protrude;   // 123.46, tip of top retention tabs
 
 // --- Folded stack ----------------------------------------------------------
 closed_gap      = 1.0;                   // air between folded layers
@@ -1568,9 +1574,11 @@ div_screw       = cover_screw;                        // M3 countersunk
 div_insert_od   = cover_insert_od;                    // 4.2
 div_insert_len  = cover_insert_len;                   // 5.0
 
-// Battery cable pass-through slot in divider (covers cable exit x=+73.85 & BATTERY CONN x=+79.25..+102.95)
-div_bat_slot_x  = [67.0, 111.0];
-div_bat_slot_z  = [29.0, 41.0];
+// Open bottom-left corner notch in divider for battery cable (opens to +X and -Z
+// edges like disp_div_notch so divider can be removed without unplugging battery).
+div_bat_slot_x  = [67.0, pack_cav_x + 1.0];           // [67.0, 122.0] clears stop pad (<=65) & BATTERY CONN (79.25..102.95)
+div_bat_slot_z  = [pack_cav_z[0] - 1.0, 41.0];        // [20.65, 41.0] clears BATTERY CONN top (39.66)
+div_bat_notch_r = 3.0;                                // concave inner corner fillet at (67.0, 41.0)
 
 // Battery retention cradle rails on front (+y) face of divider
 bat_cradle_h    = 5.5;                                // y_bat0 .. y_bat0+5.5 (below swollen 7.25)
@@ -1591,6 +1599,30 @@ bat_cradle_lo_z = [bat_z0 - clr_slip - bat_cradle_t, bat_z0 - clr_slip];
 bat_tabs_fit    = bat_tab_z_max < pack_cav_z[1] - 1.0
                   && min([for (s = bat_cradle_hi_segs) s[1] - s[0]]) >= 10.0;
 div_clears_mb   = div_pad_bot_z[1] < mb_z0 - 1.0 && div_pad_top_z[0] > mb_z1 + 1.0;
+div_bat_notch_ok = div_bat_slot_x[0] >= div_pad_bot_x[1][1] + 2.0
+                   && div_bat_slot_x[0] <= bat_conn_cx[0] - 8.0
+                   && div_bat_slot_z[1] >= bat_conn_cz[1] + 1.0
+                   && div_bat_slot_x[0] > bat_cradle_lo_segs[1][1] + 10.0
+                   && bat_cradle_lo_z[0] > div_screw_xz[0][1] + div_screw + 3.0;
+
+// Emergency onboard power switch access pinhole (coaxial through cover_right
+// and divider, with a funnel-mouthed guide boss on divider's +Y face matching
+// bat_cradle_h so a paperclip / SIM tool / 2 mm hex key hits the Ø0.85 actuator).
+emerg_pwr_d       = 2.60;                // bore ID (passes paperclip, SIM pin, 2 mm hex)
+emerg_pwr_cov_ch  = 0.60;                // 45-deg front lead-in chamfer on cover_right
+emerg_pwr_boss_od = 6.60;                // 2.0 mm radial wall around Ø2.60 bore on divider
+emerg_pwr_boss_h  = bat_cradle_h;        // 5.50 (matches cradle rail height; 2.15 clear of cover)
+emerg_pwr_funnel  = 1.00;                // 45-deg self-centering entry funnel (Ø2.6 -> Ø4.6)
+emerg_pwr_ok      = emerg_pwr_cx < cover_seam_x - 10.0
+                    && emerg_pwr_cx > -pack_cav_x + emerg_pwr_boss_od/2 + 5.0
+                    && emerg_pwr_cz - emerg_pwr_boss_od/2 > bat_tab_z_max + 3.0
+                    && emerg_pwr_cz - emerg_pwr_boss_od/2 > bat_cradle_hi_z[1] + 5.0
+                    && emerg_pwr_cz + emerg_pwr_boss_od/2 < div_pad_top_z[0] - 3.0
+                    && y_bat0 + emerg_pwr_boss_h < body_t - cover_t - 1.5
+                    && min([for (p = div_screw_xz) norm([p[0] - emerg_pwr_cx, p[1] - emerg_pwr_cz])])
+                       > emerg_pwr_boss_od/2 + div_screw + 3.0
+                    && min([for (p = cover_screw_xz) norm([p[0] - emerg_pwr_cx, p[1] - emerg_pwr_cz])])
+                       > emerg_pwr_d/2 + cover_screw + 5.0;
 
 // Top centreline alignment dowel pins (x = 0, reusing the BOM's Ø3.0 x 20 mm
 // steel dowels, Ø3.20 x 22.0 mm blind bores -> 11.0 mm per half):
@@ -2066,8 +2098,12 @@ echo(str("Power button (top-right): x=", pwr_x, " y=", pwr_y,
 echo(str("Divider ", div_w, " x ", div_h, " (z ", div_z0, "..",
          div_z0 + div_h, ") one piece, front-bolted  fits=", div_fits_bed,
          " clears pack=", div_clears_pack, " pads_clear_mb=", div_clears_mb,
-         "; bat slot x ", div_bat_slot_x, " z ", div_bat_slot_z,
-         " (conn x ", bat_conn_cx, " z ", bat_conn_cz, ")"));
+         "; bat notch x ", div_bat_slot_x, " z ", div_bat_slot_z,
+         " (conn x ", bat_conn_cx, " z ", bat_conn_cz,
+         ", notch_ok=", div_bat_notch_ok, ")"));
+echo(str("Emergency onboard power pinhole: case (", emerg_pwr_cx, ", ",
+         emerg_pwr_cz, "), Ø", emerg_pwr_d, " (boss Ø", emerg_pwr_boss_od,
+         " x ", emerg_pwr_boss_h, "), ok=", emerg_pwr_ok));
 echo(str("Pack chamber z ", pack_cav_z[0], "..", pack_cav_z[1],
          " holds the pack=", pack_cav_ok, " ear_fits=", bat_ear_fits,
          " tabs_fit=", bat_tabs_fit,

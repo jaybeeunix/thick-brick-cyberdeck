@@ -696,6 +696,11 @@ module cover_plate() {
             translate([disp_pass_x[0], body_t - cover_t - eps, scr_shaft_z0 + 1.0])
                 cube([dw, cover_t + 2*eps, 1.0]);
         }
+        translate([emerg_pwr_cx, body_t - cover_t - eps, emerg_pwr_cz]) rotate([-90, 0, 0])
+            cylinder(h = cover_t + 2*eps, d = emerg_pwr_d, $fn = 24);
+        translate([emerg_pwr_cx, body_t - emerg_pwr_cov_ch, emerg_pwr_cz]) rotate([-90, 0, 0])
+            cylinder(h = emerg_pwr_cov_ch + eps, d1 = emerg_pwr_d,
+                     d2 = emerg_pwr_d + 2*(emerg_pwr_cov_ch + eps), $fn = 24);
     }
 }
 
@@ -709,8 +714,8 @@ module cover(side) {
 }
 
 // Divider. Front-loaded onto integral stop pads after the board is installed,
-// carrying the battery cable slot, top-left Option A display cable notch,
-// and battery retention cradle rails.
+// carrying an open bottom-left battery cable notch, top-left Option A display
+// cable notch, emergency onboard power switch guide boss, and battery cradle rails.
 module divider() {
     difference() {
         union() {
@@ -723,16 +728,29 @@ module divider() {
                 translate([seg[0], y_bat0 - 0.5, bat_cradle_lo_z[0]])
                     cube([seg[1] - seg[0], bat_cradle_h + 0.5,
                           bat_cradle_lo_z[1] - bat_cradle_lo_z[0]]);
+            translate([emerg_pwr_cx, y_bat0 - 0.5, emerg_pwr_cz]) rotate([-90, 0, 0])
+                cylinder(h = emerg_pwr_boss_h + 0.5, d = emerg_pwr_boss_od, $fn = 36);
         }
-        translate([(div_bat_slot_x[0] + div_bat_slot_x[1])/2, y_comp - eps,
-                   (div_bat_slot_z[0] + div_bat_slot_z[1])/2])
-            slot_y(div_bat_slot_x[1] - div_bat_slot_x[0],
-                   div_bat_slot_z[1] - div_bat_slot_z[0],
-                   bat_divider_t + 2*eps);
+        hull() {
+            translate([div_bat_slot_x[0] + div_bat_notch_r, y_comp - eps,
+                       div_bat_slot_z[1] - div_bat_notch_r])
+                rotate([-90, 0, 0])
+                    cylinder(h = bat_divider_t + 2*eps, r = div_bat_notch_r, $fn = 24);
+            translate([div_bat_slot_x[0], y_comp - eps, div_bat_slot_z[0]])
+                cube([div_bat_slot_x[1] - div_bat_slot_x[0], bat_divider_t + 2*eps, 1.0]);
+            translate([div_bat_slot_x[1] - 1.0, y_comp - eps, div_bat_slot_z[0]])
+                cube([1.0, bat_divider_t + 2*eps, div_bat_slot_z[1] - div_bat_slot_z[0]]);
+        }
         translate([disp_div_notch_x[0], y_comp - eps, disp_div_notch_z[0]])
             cube([disp_div_notch_x[1] - disp_div_notch_x[0],
                   bat_divider_t + 2*eps,
                   disp_div_notch_z[1] - disp_div_notch_z[0]]);
+        translate([emerg_pwr_cx, y_comp - eps, emerg_pwr_cz]) rotate([-90, 0, 0])
+            cylinder(h = bat_divider_t + emerg_pwr_boss_h + 2*eps, d = emerg_pwr_d, $fn = 24);
+        translate([emerg_pwr_cx, y_bat0 + emerg_pwr_boss_h - emerg_pwr_funnel, emerg_pwr_cz])
+            rotate([-90, 0, 0])
+                cylinder(h = emerg_pwr_funnel + eps, d1 = emerg_pwr_d,
+                         d2 = emerg_pwr_d + 2*(emerg_pwr_funnel + eps), $fn = 32);
         for (p = div_screw_xz) {
             translate([p[0], y_comp - eps, p[1]]) rotate([-90, 0, 0])
                 cylinder(h = bat_divider_t + 2*eps, d = div_screw + clr_slip,

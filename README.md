@@ -919,8 +919,8 @@ switch space above the `z = 156.70` shelf) and lifts into a `Ø6.50 mm` bore wit
 against a `2.40 mm`-thick solid printed backstop shelf (`z = 156.70`) slotted
 (`3.00 mm`) continuously into `board_cav`. A stepped front-loading retainer plug
 (`body_pwr_retainer.stl`, tightened to `8.20 × 6.45 mm` body with four tapered
-`±X` side friction ribs reaching `8.44 mm` and a top-front (cap-side) inward
-hook pocket for pulling straight out (`+Y`)) slides along the `1.35 mm` top-flange floor ledges
+`±X` side friction ribs reaching `8.44 mm` and a `45°` front-bottom extraction
+bevel) slides along the `1.35 mm` top-flange floor ledges
 above `pack_cav_z[1]` (`z = 155.35`), traps the switch body while clearing the
 cap brim, and stays seated on its own while locking positively behind `cover_right` without glue or
 modifications to `divider` or `cover_right`.
