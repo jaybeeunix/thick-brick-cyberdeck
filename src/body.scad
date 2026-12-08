@@ -263,8 +263,9 @@ module right_bay_well() {
 
 // Rear-open window behind each right expansion bay (y = 0..bay_guide_y0),
 // open on -X into right_bay_well() and rounded on the +X inboard corners,
-// stopping flush at -board_cav_x (-bay_rear_open_x0 = -129.00) so board_cav's
-// rear wall and the full 12 mm inboard cradle remain closed from behind.
+// stopping at -bay_rear_open_x0 for the full height while extending the
+// middle half (bay_rear_grip_z) further inboard to -bay_rear_grip_x0 (-115.92,
+// flush with the inner card face) for a fingertip extraction grip.
 module right_bay_rear_cut(z_c) {
     r  = bay_rear_open_r;
     x0 = -bay_step_x - eps;
@@ -278,6 +279,18 @@ module right_bay_rear_cut(z_c) {
         for (zc = [z0 + r, z1 - r])
             translate([x1, -eps, zc]) rotate([-90, 0, 0])
                 cylinder(h = h, r = r, $fn = 32);
+    }
+    gr  = bay_rear_grip_r;
+    gx0 = -bay_rear_open_x0 - 1.0;
+    gx1 = -bay_rear_grip_x0 - gr;
+    gz0 = z_c - bay_rear_grip_z/2;
+    gz1 = z_c + bay_rear_grip_z/2;
+    hull() {
+        translate([gx0, -eps, gz0])
+            cube([gx1 - gx0, h, gz1 - gz0]);
+        for (zc = [gz0 + gr, gz1 - gr])
+            translate([gx1, -eps, zc]) rotate([-90, 0, 0])
+                cylinder(h = h, r = gr, $fn = 32);
     }
 }
 

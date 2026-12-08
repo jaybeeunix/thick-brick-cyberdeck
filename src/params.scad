@@ -740,13 +740,13 @@ ledge_h         = kbd_tray_t/2 + kbd_rake_rise;      // 13.95
 // design: it is what buys usable tilt, because the panel's bottom edge has to
 // clear the folded-down keyboard before it can swing at all. Costs package
 // height one-for-one, and a taller keyboard tray to go on covering it.
-// Set to 15: the panel's bottom edge starts 3.5 mm BELOW the top of the
+// Set to 18: the panel's bottom edge starts 3.5 mm BELOW the top of the
 // folded-down keyboard tray at 0, which blocks the swing completely. 15 mm
-// lifts it clear and opens the tilt up entirely, for about 10% of package
-// volume. 25 buys nothing more; 35 stops the kickstand stowing.
-scr_rise_extra  = 15;
+// lifted it clear; 18 mm raises the screen +3 mm for 6.85 mm spare travel
+// clarity. 25 buys nothing more; 35 stops the kickstand stowing.
+scr_rise_extra  = 18;
 scr_rise        = ledge_h + clr_slip + scr_rise_extra;
-body_h          = scr_rise + scr_outer_h;            // 151.15 at extra = 0
+body_h          = scr_rise + scr_outer_h;            // 168.75 at extra = 18
 
 mb_clr_z        = clr_slip;
 mb_stack_h      = mb_size[1] + 2*mb_clr_z;           // 105.63
@@ -890,12 +890,15 @@ bay_rail_taper    = 1.50;                                  // lead-in X taper at
 
 // Rear-open access windows behind both right expansion bays (y = 0..bay_guide_y0)
 // so seated cards are visible from the back and have thumb/finger purchase for
-// removal, stopping flush at board_cav_x so board_cav's rear intake plenum wall
-// and the full 12 mm inboard cradle stay sealed from behind while the 4 alignment
-// rails retain cards in Y.
+// removal, stopping at board_cav_x for the full 30.80 mm height while extending
+// the middle half (15.40 mm centered in Z) further inboard to bay_card_x0 (115.92)
+// flush with the inner end of the card for a finger grip.
 bay_rear_open     = true;
 bay_rear_open_x0  = board_cav_x;                           // 129.00 (18.92 of 32.00 mm card exposed)
 bay_rear_open_r   = 3.0;                                   // inboard XZ corner radius (matches bay_well_r_out)
+bay_rear_grip_z   = bay_guide_z / 2;                       // 15.40 (middle half of 30.80 bay)
+bay_rear_grip_x0  = bay_card_x0;                           // 115.92 (flush with inner card face)
+bay_rear_grip_r   = 4.0;                                   // inboard finger-slot corner radius
 
 disp_bay_side   = "left";
 disp_bay_x      = side_x(disp_bay_side) * mb_size[0]/2;   // +113.45
@@ -1039,9 +1042,9 @@ scr_arm_y0      = scr_hinge_y - hinge_arm_depth;         // 25.30
 scr_knuckle_x   = [scr_hinge_x_out - hinge_total_span_x - clr_slip,
                    scr_hinge_x_out + clr_slip];          // [108.0, 154.6]
 scr_knuckle_y0  = scr_hinge_y - hinge_sweep_back;        // 21.50 (clears 22.07 min)
-scr_knuckle_z0  = 155.8;                                 // clears LCD_BRK sweep (156.25) & stays above pack_cav (155.35)
+scr_knuckle_z0  = body_h - 9.95;                         // 158.80: clears LCD_BRK sweep & stays above pack_cav (158.35)
 scr_shaft_y0    = scr_hinge_y - 3.0;                     // 26.80 (clears static AXIS shaft y=27.20)
-scr_shaft_z0    = 154.5;                                 // clears static AXIS shaft z=154.93
+scr_shaft_z0    = body_h - 11.25;                        // 157.50: clears static AXIS shaft z=157.93
 scr_knuckle_y   = [scr_knuckle_y0, scr_hinge_y];
 // Distance from the axis down to the panel's bottom edge - the swinging arm.
 scr_arm         = scr_outer_h - hinge_envelope_t/2;  // 129.73
@@ -1324,9 +1327,13 @@ tip_back_bare_N = mass_standing*9.81*(com_y/1000)/(scr_top_z/1000);
 // over. 10 N is a kilo - well past anything you would do to a touchscreen on
 // purpose. It is affordable here only because the panel stays low; when it
 // was flipping up to 273 mm the same feet bought a third of this.
-stand_poke_N    = 10.0;
-ks_reach        = stand_poke_N*scr_top_z/(mass_standing*9.81) - com_y;
-tip_back_N      = mass_standing*9.81*((com_y + ks_reach)/1000)/(scr_top_z/1000);
+// Kickstand length is pinned to the 15 mm reference rise so existing feet
+// remain unchanged when scr_rise_extra moves to 18 mm (9.82 N tip resistance).
+stand_poke_N      = 10.0;
+ks_ref_rise_extra = 15;
+ks_ref_top_z      = ledge_h + clr_slip + ks_ref_rise_extra + scr_outer_h;
+ks_reach          = stand_poke_N*ks_ref_top_z/(mass_standing*9.81) - com_y;
+tip_back_N        = mass_standing*9.81*((com_y + ks_reach)/1000)/(scr_top_z/1000);
 
 // Kickstand: two flip-out feet, pivoting at the bottom REAR edge and swinging
 // a full 180 deg - stowed they lie flush in slots in the underside, deployed
@@ -1417,6 +1424,23 @@ bay_rear_open_ok  = bay_rear_open_x0 >= board_cav_x
                     && bay_rear_open_r >= 1.5
                     && bay_rear_open_r <= bay_guide_z/2 - 5.0
                     && bay_rear_open_r < (bay_step_x - bay_rear_open_x0)/2;
+bay_rear_grip_boss_clr = min([
+    for (b = mb_bosses) if (b[0] > 0)
+        let(bx = mb_cx(b[0]), bz = mb_z(b[1]))
+        for (zc = bay_z)
+            let(cx = max(-bay_rear_open_x0, min(bx, -bay_rear_grip_x0 - bay_rear_grip_r)),
+                cz = max(zc - bay_rear_grip_z/2 + bay_rear_grip_r,
+                         min(bz, zc + bay_rear_grip_z/2 - bay_rear_grip_r)))
+            norm([bx - cx, bz - cz]) - bay_rear_grip_r - mb_boss_od/2
+]);
+bay_rear_grip_ok  = bay_rear_grip_x0 >= mb_size[0]/2 + 2.0
+                    && bay_rear_grip_x0 < bay_cradle_x0
+                    && -bay_rear_grip_x0 <= vent_rear_slot_x0 - 10.0
+                    && bay_rear_grip_z >= 14.0
+                    && bay_rear_grip_z <= bay_guide_z - 12.0
+                    && bay_rear_grip_r >= 2.0
+                    && bay_rear_grip_r <= bay_rear_grip_z/2
+                    && bay_rear_grip_boss_clr >= wall_t + 2.0;
 
 // Exhaust duct and top grille: enclosed channel above the three exhaust
 // outlets, plus a rear-plenum baffle blocking intake air from bypassing the fan.
@@ -1504,7 +1528,7 @@ bat_ear_fits    = bat_ear_z_min > pack_cav_z[0] + 1.0;
 
 cover_screw_xz  = concat(
     [for (z = [23.5, 68, 114]) [-(pack_cav_x + cover_flange/2), z]],
-    [for (z = [39.0, 93.5, 133.0]) [ (pack_cav_x + cover_flange/2), z]],
+    [for (z = [39.0, 95.0, 135.5]) [ (pack_cav_x + cover_flange/2), z]],
     [for (x = [-100, -25, 25, 55, 100], s = [-1, 1])
         [x, (s < 0) ? cover_z0 + cover_flange/2 : cover_z1 - cover_flange/2]]);
 cover_screws_clear_seam = min([for (p = cover_screw_xz) abs(p[0] - cover_seam_x)]) > cover_screw + 4.0;
@@ -1522,7 +1546,8 @@ cover_screws_clear_wifi = min([
 left_rail_thin_x  = [board_cav_x - 2.0, board_cav_x + 5.0]; // [127.0, 134.0] (20.55 mm past PCB)
 left_rail_thin_z  = [wall_t, scr_flange_z[0] - 1.0];       // below display hinge bracket relief
 left_bay_pocket_x = [pack_cav_x - 3.5, 137.0];             // 23.55 mm past PCB (7 mm shallower)
-left_bay_pocket_z = [[56.0, 86.0], [101.0, 128.0]];        // lower (kbd) & upper (disp) USB-C pockets
+left_bay_pocket_z = [[bay_z[0] - 17.41, bay_z[0] + 12.59],
+                     [bay_z[1] - 13.01, bay_z[1] + 13.99]]; // lower (kbd) & upper (disp) USB-C pockets
 left_bay_pocket_r = 2.5;
 left_bay_depth    = left_bay_pocket_x[1] - mb_size[0]/2; // 23.55 mm clear past connector
 left_bay_ok       = left_bay_pocket_x[1] <= shell_w/2 - 10.0
@@ -1567,9 +1592,11 @@ div_clears_pack = div_w/2 >= bat_size[0]/2 + clr_slip;
 div_pad_bot_x   = [[-65, -35], [35, 65]];
 div_pad_bot_z   = [pack_cav_z[0], 28.5];
 div_pad_top_x   = [[-115, -90], [98, 115]];
-div_pad_top_z   = [139.0, 147.0];
+div_pad_top_z   = [body_h - 26.75, body_h - 18.75];   // [142.0, 150.0]
 div_pad_mid_x   = [-14, 14];                          // widened +/-12 -> +/-14 for 3.0 mm end walls past +/-11 dowel bore
-div_screw_xz    = [[-50, 25.0], [50, 25.0], [-102, 143.0], [106, 143.0]];
+div_screw_xz    = [[-50, 25.0], [50, 25.0],
+                   [-102, (div_pad_top_z[0] + div_pad_top_z[1])/2],
+                   [ 106, (div_pad_top_z[0] + div_pad_top_z[1])/2]];
 div_screw       = cover_screw;                        // M3 countersunk
 div_insert_od   = cover_insert_od;                    // 4.2
 div_insert_len  = cover_insert_len;                   // 5.0
@@ -1577,8 +1604,8 @@ div_insert_len  = cover_insert_len;                   // 5.0
 // Open bottom-left corner notch in divider for battery cable (opens to +X and -Z
 // edges like disp_div_notch so divider can be removed without unplugging battery).
 div_bat_slot_x  = [67.0, pack_cav_x + 1.0];           // [67.0, 122.0] clears stop pad (<=65) & BATTERY CONN (79.25..102.95)
-div_bat_slot_z  = [pack_cav_z[0] - 1.0, 41.0];        // [20.65, 41.0] clears BATTERY CONN top (39.66)
-div_bat_notch_r = 3.0;                                // concave inner corner fillet at (67.0, 41.0)
+div_bat_slot_z  = [pack_cav_z[0] - 1.0, bat_conn_cz[1] + 1.34]; // [20.65, 42.50] clears BATTERY CONN top (41.16)
+div_bat_notch_r = 3.0;                                // concave inner corner fillet at (67.0, 42.50)
 
 // Battery retention cradle rails on front (+y) face of divider
 bat_cradle_h    = 5.5;                                // y_bat0 .. y_bat0+5.5 (below swollen 7.25)
@@ -1778,16 +1805,16 @@ scr_m4_engage_ok = (scr_m4_screw_len - wall_t) >= 3.0
                    && (scr_m4_screw_len - wall_t) <= lcd_mnt_depth - 1.0;
 
 // Upper-rear swing-clearance step, sloped shoulder risers, & open bump-top pocket (OSD, speakers, 3.5 mm jack)
-scr_rear_top_z       = 155.0;                         // clears body corner to 125 deg service swing
+scr_rear_top_z       = body_h - 10.75;                // 158.0, clears body corner to 125 deg service swing
 scr_shoulder_ramp_y0 = 36.40;                         // shoulder bevel start in Y (clears 0..125 deg body top-face sweep)
 scr_bump_open_x      = lcd_bump[0]/2 + 1.25;          // 66.50 -> 133.0 mm wide open pocket
-scr_bump_open_z      = scr_bump_z1 - 0.475;           // 147.00, full top face of bump exposed
+scr_bump_open_z      = scr_bump_z1 - 0.475;           // 150.00, full top face of bump exposed
 scr_bump_cheek_w     = wall_t;                        // 2.40 cheeks framing bump-top opening
 
 // Screen-side hinge mounts [FW-STP] 13_5_hinge_l_assy.stp / 13_5_hinge_R_assy.stp
 hinge_fw_x_off  = scr_hinge_x_out - 142.20;           // 12.00
 hinge_fw_y_off  = scr_hinge_y + 4.00;                 // 33.80
-hinge_fw_z_off  = scr_hinge_z + 4.25;                 // 162.925
+hinge_fw_z_off  = scr_hinge_z + 4.25;                 // 165.925
 hinge_lcd_holes_fw = [[118.45, 2.00, 10.10],          // Hole #1 (inboard, Zone A)
                       [124.45, 2.00,  7.20],          // Hole #2 (top, Zone A)
                       [132.30, 2.50, 15.65]];         // Hole #3 (outboard, Zone B)
@@ -1803,30 +1830,30 @@ scr_hinge_skin_ok    = (min(scr_hinge_land_a_y, scr_hinge_land_b_y) - scr_hinge_
 
 // Stepped boss pads & barrel/shaft sweep reliefs (traced from STEP 0..125 deg)
 scr_boss_a_x    = [125.0, 140.5];
-scr_boss_a_z    = [150.5, 159.3];
+scr_boss_a_z    = [body_h - 15.25, body_h - 6.45];
 scr_boss_a_lo_x = [125.0, 135.5];
-scr_boss_a_lo_z = [147.5, 150.6];
+scr_boss_a_lo_z = [body_h - 18.25, body_h - 15.15];
 scr_boss_b_x    = [140.5, scr_outer_w/2 - wall_t + 0.6];
-scr_boss_b_z    = [142.5, 152.5];
+scr_boss_b_z    = [body_h - 23.25, body_h - 13.25];
 scr_boss_b_in_x = [138.0, 140.6];
-scr_boss_b_in_z = [142.5, 149.5];
+scr_boss_b_in_z = [body_h - 23.25, body_h - 16.25];
 
 scr_brl_in_x    = [108.0, 133.7];
 scr_brl_in_y1   = 32.80;
-scr_brl_in_z0   = 155.80;
+scr_brl_in_z0   = body_h - 9.95;
 scr_brl_lcd_x   = [108.0, 132.5];
 scr_brl_lcd_y1  = 35.40;
-scr_brl_lcd_z0  = 158.20;
+scr_brl_lcd_z0  = body_h - 7.55;
 scr_brl_out_x   = [133.7, 154.6];
 scr_brl_out_y1  = 32.80;
-scr_brl_out_z0  = 158.20;
+scr_brl_out_z0  = body_h - 7.55;
 
 // Option A display USB-C cable crossing (LEFT +X side only, below left hinge barrel)
-disp_pass_x       = [111.0, 120.5];                   // 9.5 mm open-top vertical notch in cover_left (z 138.5..scr_shaft_z0)
+disp_pass_x       = [111.0, 120.5];                   // 9.5 mm open-top vertical notch in cover_left (z 141.5..scr_shaft_z0)
 disp_pass_scr_x   = [110.5, 121.0];                   // 10.5 x 14.0 mm vertical slot in screen_left
-disp_pass_z       = [138.5, 152.5];                   // keeps Ø5 cable 3.8 mm below barrel z=156.28
-disp_div_notch_x  = [111.0, pack_cav_x + 1.0];        // open top-left corner notch in divider (9.6 x 14.95 mm)
-disp_div_notch_z  = [140.0, pack_cav_z[1] + 1.0];
+disp_pass_z       = [body_h - 27.25, body_h - 13.25]; // keeps Ø5 cable 3.8 mm below barrel
+disp_div_notch_x  = [111.0, pack_cav_x + 1.0];        // open top-left corner notch in divider (9.6 x 16.35 mm)
+disp_div_notch_z  = [body_h - 25.75, pack_cav_z[1] + 1.0];
 disp_pass_ok      = (disp_pass_z[1] - disp_pass_z[0]) >= 12.5
                     && (disp_pass_x[1] - disp_pass_x[0]) >= 7.0
                     && disp_pass_z[1] <= scr_brl_in_z0 - 3.0
@@ -1857,11 +1884,11 @@ cover_screws_clear_left = min([
 // Centreline seam joinery (x = 0): bottom steel dowel pins + hidden top bezel Y-lap
 scr_seam_boss_hw = 14.0;
 scr_seam_boss_y1 = 42.50;
-scr_seam_boss_z  = [scr_panel_z0 - scr_panel_clr, 45.50]; // below bump bottom 47.225
+scr_seam_boss_z  = [scr_panel_z0 - scr_panel_clr, scr_rise + 16.55]; // below bump bottom
 scr_dowel_d      = ks_rod_d + 0.20;                   // 3.20 bore for Ø3.0 steel pin
 scr_dowel_span   = 22.0;                              // x = -11..+11
 scr_dowel_y      = 37.5;
-scr_dowel_zs     = [35.5, 42.0];
+scr_dowel_zs     = [scr_rise + 6.55, scr_rise + 13.05];
 scr_top_lap_x    = 4.0;
 scr_top_lap_y1   = 48.50;
 
@@ -2015,7 +2042,9 @@ echo(str("Right bays connected rear-open step (cut=", bay_cut_external,
          " clears_hinge=", bay_clears_hinge, " walls_ok=", bay_walls_ok,
          " clears_pcb=", bay_clears_pcb, " rails_x=", bay_rail_x,
          " rails_ok=", bay_rails_ok, ", rear_open=", bay_rear_open,
-         " rear_x0=", bay_rear_open_x0, " rear_ok=", bay_rear_open_ok));
+         " rear_x0=", bay_rear_open_x0, " rear_ok=", bay_rear_open_ok,
+         ", grip_z=", bay_rear_grip_z, " grip_x0=", bay_rear_grip_x0,
+         " grip_boss_clr=", bay_rear_grip_boss_clr, " grip_ok=", bay_rear_grip_ok));
 echo(str("  panel USB-C at case x ", lcd_usbc_cx, " z ", lcd_usbc_cz,
          " -> cable climbs ", disp_cable_rise, " mm and runs ",
          disp_cable_run, " mm across, of ", usbc_run_x,

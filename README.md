@@ -96,9 +96,9 @@ already facing you.
 
 | | Size | Notes |
 |---|---|---|
-| Body | 312.8 w x 28.8 deep x 165.75 high | the standing slab |
-| Folded package | 312.8 x 165.75 x 81.29 | 4.21 L envelope |
-| Standing, deployed | 312.8 wide x 293.0 desk depth x 165.75 high | incl. keyboard and feet |
+| Body | 312.8 w x 28.8 deep x 168.75 high | the standing slab |
+| Folded package | 312.8 x 168.75 x 81.29 | 4.29 L envelope |
+| Standing, deployed | 312.8 wide x 296.0 desk depth x 168.75 high | incl. keyboard and feet |
 
 Against v1's clamshell (312.8 x 227.7 x 61.1, 4.35 L) the carried package is
 **3% smaller in volume and 27% smaller in plan**, and a different shape - a
@@ -204,13 +204,14 @@ divider would seal the board chamber shut. Instead of a ship-in-a-bottle
 perimeter slot (which could not pass through the smaller pack-chamber opening
 after the halves are joined), it drops straight through the pack opening onto
 five integral stop pads in the board chamber and bolts down with 4 countersunk
-M3 screws. A 44 x 12 mm rounded slot (`x [67, 111]`, `z [29, 41]`) routes the
-battery cable straight to the mainboard's `BATTERY CONN` (`x [79.25, 102.95]`,
-`z [31.46, 39.66]`), and integral 5.5 mm cradle rails on the front face
-retain the pack (`bat_over_mb_z = 8.0`, `bat_z = 38.46..121.46`, giving the
-bottom-centre mounting ear 4.6 mm of clearance inside `pack_cav`, with the top
-cradle rail segmented into five segments leaving 22 mm notches around the four
-top retention tabs at `x = ±86, ±25 mm`).
+M3 screws. An open bottom-left corner notch (`x [67, 122]`, `z [20.65, 42.50]`,
+`R3.0` inner corner) routes the battery cable straight to the mainboard's
+`BATTERY CONN` (`x [79.25, 102.95]`, `z [32.96, 41.16]`) and allows divider removal
+without unplugging the pack, while integral 5.5 mm cradle rails on the front face
+retain the pack (`bat_over_mb_z = 4.5`, `bat_z = 36.46..119.46`, keeping the
+bottom-centre mounting ear inside `pack_cav` and the top cradle segmented
+into five sections leaving 22 mm notches around the four top retention tabs at
+`x = ±86, ±25 mm`).
 
 ## The width budget
 
@@ -249,12 +250,12 @@ the height is set entirely by how the leaves fold - and every link is forced:
 |---|---|---|
 | ledge | 13.55 | the keyboard hinge must sit at least the tray's own half-thickness (11.55) off the desk or the tray cannot lie flat; 2 mm above that is the rake |
 | clearance | 0.40 | |
-| **`scr_rise_extra`** | **15.00** | lifts the panel clear of the folded-down keyboard so it can tilt at all - see below |
+| **`scr_rise_extra`** | **18.00** | lifts the panel clear of the folded-down keyboard so it can tilt at all - see below |
 | panel | 136.80 | hangs on the front, so its bottom edge has to clear the top of that ledge - it cannot overlap it |
-| **body** | **165.75** | |
+| **body** | **168.75** | |
 
-The board's own 104.83 sits inside that with 28.06 mm of exhaust plenum above
-it (21.36 mm above the 6.70 mm-proud exhaust shroud) and room below, so the mainboard is not what sets the height.
+The board's own 104.83 sits inside that with 29.56 mm of exhaust plenum above
+it (22.86 mm above the 6.70 mm-proud exhaust shroud) and room below, so the mainboard is not what sets the height.
 
 ## The display hinge is a service joint, not a tilt
 
@@ -263,21 +264,22 @@ the whole display can swing up and clear of the front cover **without
 unplugging the single USB-C** that carries its power, video and touch.
 
 It is **also** a viewing-angle adjustment, but only because of a deliberate
-15 mm added to the body's height. At the natural minimum the panel's bottom
+18 mm added to the body's height. At the natural minimum the panel's bottom
 edge starts 3.5 mm *below* the top of the folded-down keyboard tray, and the
 swing is blocked at 0 degrees - the panel's bottom-front corner sweeps forward
-on a 129.7 mm arm straight into the keyboard. `scr_rise_extra = 15` lifts it
-3.85 mm clear and the tilt opens up completely:
+on a 129.7 mm arm straight into the keyboard. `scr_rise_extra = 18` lifts it
+6.85 mm clear and the tilt opens up completely:
 
 | `scr_rise_extra` | body | package | swing |
 |---|---|---|---|
 | 0 | 150.75 | 3.83 L | 0 deg - blocked |
-| **15** (set) | **165.75** | **4.21 L** | **clear to 90+ deg (125 deg service)** |
+| 15 | 165.75 | 4.21 L | clear to 90+ deg (3.85 mm above tray) |
+| **18** (set) | **168.75** | **4.29 L** | **clear to 90+ deg (6.85 mm above tray; 125 deg service)** |
 | 25 | 175.75 | 4.47 L | clear - buys nothing more |
 | 35 | 185.75 | 4.72 L | kickstand stops stowing |
 
-So 10% of package volume for a panel that tilts. The keyboard tray grows with
-the body, from 121.3 to 152.2 mm, so it still covers the panel completely when
+So ~12% of package volume for a panel that tilts comfortably clear. The keyboard tray grows with
+the body, from 121.3 to 155.2 mm, so it still covers the panel completely when
 shut - the extra is a blank lip.
 
 Service swing with the keyboard held clear reaches **125 degrees** on the
@@ -291,7 +293,7 @@ none, so the 165.8 limit is now slack rather than a constraint, and the
 machine's heaviest single item sits at mid-height instead of 200 mm up - which
 is where most of the stability margin below comes from.
 
-**Where the panel ends up:** centre **97.4 mm above the desk**, tiltable. A
+**Where the panel ends up:** centre **100.4 mm above the desk**, tiltable. A
 seated user still looks down at it - this is a deck, not a monitor - but the
 tilt is now available to meet them.
 
@@ -317,7 +319,7 @@ panel's rear bump: outboard of x = +/-65.25 the bump is absent and there is
 
 `BASE_BRK` is a `1.0 mm` vertical plate in XZ recessed `1.20 mm` into the
 body's front face (`y = 27.60` on both sides), with its 4-bolt row `18.55 mm`
-below the pivot at `z = 140.125` — leaving **27.6 mm of solid rail** behind
+below the pivot at `z = 143.125` — leaving **27.6 mm of solid rail** behind
 each pad.
 
 The keyboard axis sits on the tray's **front-bottom edge** (`y = 81.29, z =
@@ -332,7 +334,7 @@ front edge is backed by plastic rather than exposed, and the mass sits low,
 which is the one place mass helps a standing machine.
 
 The axis sits **13.55 mm** up on the tray's front-bottom edge (`y = 81.29`),
-giving a **`5.11°`** tray rake (`95.11°` swing, well within the TAODAN 360°
+giving a **`5.01°`** tray rake (`95.01°` swing, well within the TAODAN 360°
 hinge's range) plus the K3's own `2.75 mm` rake.
 
 The tray **fully contains** the keyboard - rim level with the tallest keycap,
@@ -341,14 +343,14 @@ touches first and the keycaps never reach the glass. A soft lip on the rim is
 wanted: keycaps against glass is how a panel gets scuffed over a few hundred
 open/close cycles.
 
-The tray is also taller than the keyboard needs — **`152.2 mm`** against a
+The tray is also taller than the keyboard needs — **`155.2 mm`** against a
 `122.1 mm` minimum (`116.5 + 2×0.4 + 2×2.4`), with `13.0 mm` reserved at the
 rear for a right-angle USB-C plug — so that shut it covers the panel
-completely, including the hinge band above the glass, leaving a **`17.1 mm`**
+completely, including the hinge band above the glass, leaving a **`20.1 mm`**
 palm rest in front.
 
-The keyboard leaf is light: `0.546 kg` on a **`76.1 mm`** arm = **`0.408 N.m`**,
-held by the measured **TAODAN 360° torque hinge pair** (`0.600 N.m`, margin **`×1.47`**).
+The keyboard leaf is light: `0.546 kg` on a **`77.6 mm`** arm = **`0.416 N.m`**,
+held by the measured **TAODAN 360° torque hinge pair** (`0.600 N.m`, margin **`×1.44`**).
 
 ## The keyboard tray
 
@@ -610,22 +612,22 @@ Three ways out produce three different cutouts:
 
 **Modelled:**
 
-- **LEFT bays are used internally** - display in the upper (`z 114.01`), keyboard
-  in the lower (`z 73.41`). While the connectors need no external opening, the
+- **LEFT bays are used internally** - display in the upper (`z 115.51`), keyboard
+  in the lower (`z 74.91`). While the connectors need no external opening, the
   nominal `15.55 mm` `board_cav` strip (`x 113.45..129.00`) is too tight for
   right-angle USB-C plug overmoulds and bend relief, so below the display
-  hinge (`z 2.40..135.925`) the left rail inner face thins `5 mm` outboard
+  hinge (`z 2.40..138.925`) the left rail inner face thins `5 mm` outboard
   (`left_rail_relief()`, `x 129.00 -> 134.00`, giving **`20.55 mm`** past the
   PCB edge) and cuts **two front-open rounded pockets** (`left_bay_pockets()`,
-  `x [117.5, 137.0]`, `z [56.0, 86.0]` and `[101.0, 128.0]`, `r = 2.5 mm`,
+  `x [117.5, 137.0]`, `z [57.5, 87.5]` and `[102.5, 129.5]`, `r = 2.5 mm`,
   hidden behind the closed screen) giving **`23.55 mm` of clear width past
   the PCB edge** (`7 mm` shallower than earlier straight-plug pockets) while
   leaving a `19.40 mm` outer column and clearing the relocated left cover
-  screws (`z = [39.0, 93.5, 133.0]`). Both left USB-C pockets are closed flush
+  screws (`z = [39.0, 95.0, 135.5]`). Both left USB-C pockets are closed flush
   by one continuous rebated flange on `cover_left` (`x 128.90..140.00,
-  z 53.0..131.0`, `3.0 mm` shelf plus bearing on the `15 mm` inter-bay bridge).
-- **RIGHT bays use a connected rear-open step and rear access windows.** Through the right rail (`x
-  [-156.40, -129.00]`, at `z 73.41` and `114.01`), each bay keeps an inboard
+  z 54.5..132.5`, `3.0 mm` shelf plus bearing on the `15 mm` inter-bay bridge).
+- **RIGHT bays use a connected rear-open step and rear access windows with middle-half finger grips.** Through the right rail (`x
+  [-156.40, -129.00]`, at `z 74.91` and `115.51`), each bay keeps an inboard
   **30.8 x 9.25 mm card guide** (`y [6.435, 15.685]`, centred on LOTES `CH0.50`
   `y = 12.00` with `+1.80 mm` rearward relief toward the back of the case for
   taller Expansion Cards such as the Framework Ethernet card, separated by a
@@ -634,24 +636,23 @@ Three ways out produce three different cutouts:
   `y = 11.385..12.605` with `45°` support-free lower bevel and `1.50 mm` tapered
   lead-in ramps at both ends — retaining cards in Y), **two rear-open access
   windows** (`x [-146.92, -129.00]`, `y [0.00, 6.435]`, `r = 3.0 mm` inboard
-  corners, exposing `18.92 mm` / `59%` of each `32 mm` card for visual
-  identification and thumb-slide removal while leaving `27.0 mm` of solid rear
-  wall to the intake vents at `x = -102.0`), and a **12 mm open-top inboard
-  cradle** (`x [-129.00, -117.00]`, `29.92 mm` total continuous card guidance).
-  Stopping the rear cutouts flush at `-board_cav_x` (`-129.00`) keeps
-  `board_cav`'s rear intake plenum wall and the full `12 mm` cradle closed from
-  behind (every rear opening backs directly onto the solid `13.1 mm` front
-  rail beam). Outboard (`|x| = 146.92..156.40`, `9.48 mm` deep so **1.0 mm** of
+  corners) whose **middle half in Z (`15.40 mm` centered) extends further inboard to `x = -115.92`**
+  (`r = 4.0 mm` corners, flush with the inner end of the `32 mm` card for a
+  fingertip extraction grip while leaving `13.92 mm` of solid rear wall to the
+  intake vents at `x = -102.0`), and a **12 mm open-top inboard
+  cradle** (`x [-129.00, -117.00]`, `29.92 mm` total continuous card guidance)
+  whose upper and lower quarters stay closed from behind.
+  Outboard (`|x| = 146.92..156.40`, `9.48 mm` deep so **1.0 mm** of
   each card stands proud), both bays open into **one connected step carried
-  through the rear face** (flat shelf `z [56.36, 131.06]`, `y [0.00, 20.00]`;
-  outer lip `z [53.36, 134.06]`, `outer_lip_y1 = 23.00` with `6.0 mm` outer
+  through the rear face** (flat shelf `z [57.86, 132.56]`, `y [0.00, 20.00]`;
+  outer lip `z [54.86, 135.56]`, `outer_lip_y1 = 23.00` with `6.0 mm` outer
   corners), swept continuously around the top, front-beam (left when facing
   the right side), and bottom edges with a `r_in = 1.5 mm` inner concave +
   `r_out = 3.0 mm` outer convex fillet (`r_c = 3.0 mm` mid-shelf corner
   radius). This leaves the continuous `8.80 mm` front rail beam (`5.80 mm`
   flat outer face) intact and gives unobstructed rear/side plug access while
   clearing the front-open rounded `26.5 mm` M.2 2230 WiFi pocket
-  (`x [-146.65, -109.45], y [2.40, 28.80], z [29.13, 55.63]`, `r = 2.5 mm`) by
+  (`x [-146.65, -109.45], y [2.40, 28.80], z [30.63, 57.13]`, `r = 2.5 mm`) by
   **2.37 mm**.
 
 Two jobs divide cleanly by rail: **left** carries internal display and keyboard
@@ -660,7 +661,7 @@ connected rear-open right expansion bays.
 
 ### The keyboard cable, routed
 
-Modelled from the lower-left bay at case x +113.45, z 73.41:
+Modelled from the lower-left bay at case x +113.45, z 74.91:
 
     down into base trench         x +103.5..130.5, z 3.10..13.55 open upward
                                   (y 2.40..78.89; front base wall y 78.89..81.29 sealed;
@@ -681,7 +682,7 @@ body is ample laterally; the tipping analysis is fore-and-aft, not sideways.
 
 ### The display plugs into the top-left bay
 
-Case **x +113.45, z 114.01**. Nearest the fan exhaust, which is the same as
+Case **x +113.45, z 115.51**. Nearest the fan exhaust, which is the same as
 saying nearest the top of the case, which is where the display hinge is.
 
 It also keeps one job per rail: the exhaust and the display's cable on the
@@ -698,21 +699,21 @@ USB-C is specified 88.75 mm "from the panel's left edge" with the plug
 extending leftward, and whose left was never written down. Routing to a left
 bay only makes sense if that is the viewer's left - otherwise the cable would
 cross the full 308 mm of panel to get here. So: connector at case `x +65.25`,
-`z 78.025`, and a straight plug with a `Ø5.0 mm` round cable enters the
-`88.75 x 46.675 x 11.34 mm` empty void beside the bump (`+36.0 mm` rise /
+`z 81.025`, and a straight plug with a `Ø5.0 mm` round cable enters the
+`88.75 x 46.675 x 11.34 mm` empty void beside the bump (`+34.5 mm` rise /
 `48.2 mm` lateral to the bay).
 
 **Option A crossing (modelled):** instead of pinching across the 1 mm closed
 gap mid-back, the cable climbs inside the screen's left void and crosses just
-below the left hinge barrel (`z 138.5..152.5`, leaving `3.8 mm` below the barrel
-at `z 156.28`) through an aligned `10.5 x 14.0 mm` vertical rounded slot in
+below the left hinge barrel (`z 141.5..155.5`, leaving `3.8 mm` below the barrel
+at `z 159.28`) through an aligned `10.5 x 14.0 mm` vertical rounded slot in
 `screen_left` (`x 110.5..121.0`) and an open-top `9.5 mm` rounded-bottom U-notch
-in `cover_left` (`x 111.0..120.5, z 138.5..154.5`, opening upward into the
+in `cover_left` (`x 111.0..120.5, z 141.5..157.5`, opening upward into the
 barrel corner notch so `cover_left` can be removed without unplugging the cable
 while keeping `>= 9.0 mm` clearance to adjacent cover CSK screws) — then passes
 into `board_cav` through
-an open top-left corner notch in `divider` (`x 111.0..120.6, z 140.0..154.95`,
-`9.6 x 14.95 mm`, clearing the `(106, 143)` M3 CSK rim by `2.0 mm`).
+an open top-left corner notch in `divider` (`x 111.0..120.6, z 143.0..157.95`,
+`9.6 x 14.95 mm`, clearing the `(106, 146)` M3 CSK rim by `2.0 mm`).
 
 
 ## Thermals
@@ -727,15 +728,15 @@ Better than v1, and now aimed rather than hoped at.
   gone and the airflow argument is the one that survives.
 - **Exhaust**: an integral **exhaust duct** channels air upward from the
   three outlets (`x [19.8, 22.2]` and `[91.0, 93.4]` baffle walls plus a
-  horizontal rear-plenum recirculation blocker at `z 143.49..145.89, y <= 8.7`,
-  clearing the real `6.70 mm`-proud shroud at `z 141.99` by `1.50 mm`)
+  horizontal rear-plenum recirculation blocker at `z 144.99..147.39, y <= 8.7`,
+  clearing the real `6.70 mm`-proud shroud at `z 143.49` by `1.50 mm`)
   straight out six top grille slots matched to the three 19.2 mm outlets
   across two Y rows (`y = 6.5, 12.0`), closed on the front by the divider.
 - The pack is **out of the air path entirely** - behind a solid divider, with
   the board's whole component envelope in front of it, and the fan exhausting
   up rather than forward. What is left is heat soak through 2 mm of plastic,
   which argues only for keeping the pack away from the heatsink. It sits
-  13.8 mm clear of the board's top band (`bat_over_mb_z = 8.0`).
+  17.33 mm clear at the top (`bat_over_mb_z = 4.5`, `bat_z = 36.46..119.46`).
 - A rear intake on a vertical face also collects far less dust than an intake
   on the underside of something sitting on a desk.
 
@@ -745,21 +746,21 @@ recirculation inside the lower plenum.
 
 ## Part splitting
 
-312.8 mm still exceeds the 270 bed and rotating does not help (a 312.8 x 165.75
-rectangle needs 339 mm of square bed at 45 degrees). One vertical seam on the
+312.8 mm still exceeds the 270 bed and rotating does not help (a 312.8 x 168.75
+rectangle needs 341 mm of square bed at 45 degrees). One vertical seam on the
 centreline, same rule as v1: **each hinge mount stays wholly within one half**,
 so no joint carries hinge torque.
 
 | Piece | Printed size (mm) | Fits 270 bed |
 |---|---|---|
-| Body half | 156.7 x 166.1 x 81.3 | yes |
-| Cover left | 100.2 x 149.9 x 3.0 | yes |
-| Cover right | 190.0 x 149.9 x 3.0 | yes |
-| Divider | 241.7 x 133.2 x 7.5 | yes, one piece (incl. cradle rails) |
+| Body half | 156.7 x 169.1 x 81.3 | yes |
+| Cover left | 100.2 x 152.9 x 3.0 | yes |
+| Cover right | 190.0 x 152.9 x 3.0 | yes |
+| Divider | 241.7 x 136.2 x 7.5 | yes, one piece (incl. cradle rails) |
 | Kickstand foot | 8.0 x 67.6 x 16.0 | yes, print two on edge |
 | Power button cap | 7.8 x 7.8 x 3.15 | yes, print upright on brim |
 | Power button retainer | 8.5 x 6.5 x 13.1 | yes, print on front face |
-| Tray half | 156.7 x 152.5 x 23.1 | yes |
+| Tray half | 156.7 x 155.5 x 23.1 | yes |
 | Screen left | 160.7 x 137.1 x 27.4 | yes (incl. 4 mm top Y-lap tab) |
 | Screen right | 156.7 x 137.1 x 27.4 | yes |
 
@@ -782,7 +783,7 @@ of parts the design needs anyway (plus one pair of alignment dowels):
 | | Tie |
 |---|---|
 | Bottom | steel spine bar, 12 x 6 x 150, blind slot in the solid ledge - right where the keyboard hinge feeds torque into the seam |
-| Top | **2× `Ø3.0 × 20 mm` steel dowel pins** (`Ø3.20 × 22.0 mm` blind bores, `11.0 mm`/half, reusing the screen's BOM pins) in the top cover-flange rail (`y = 20.975, z = 160.55`) and the centre-top divider stop block (`y = 8.075, z = 143.00`, pad widened to `x = ±14 mm`) |
+| Top | **2× `Ø3.0 × 20 mm` steel dowel pins** (`Ø3.20 × 22.0 mm` blind bores, `11.0 mm`/half, reusing the screen's BOM pins) in the top cover-flange rail (`y = 20.975, z = 163.55`) and the centre-top divider stop block (`y = 8.075, z = 146.00`, pad widened to `x = ±14 mm`) |
 | Middle | the **divider**, one piece 241.2 mm wide loaded from the front and bolted with 4 M3 screws across the seam onto integral stop pads |
 | Front | the **cover**, 16 countersunk M3 screws (`x = -100, -25, 25, 55, 100` top/bottom) flanking both the body seam (0) and its own seam (40) while clearing the top-outer hinge barrel corner notches (`|x| >= 108`), with flush rebated overlap flanges closing the left USB-C bays and right M.2 pocket |
 
@@ -823,9 +824,9 @@ Modelled in [`src/screen.scad`](src/screen.scad). The panel is a `308 x 132 x
   panel with `0.30 mm` XY slip (`scr_panel_r = 4.0`, `2.10 mm` perimeter
   walls) and `0.15 mm` axial relief (`1.35 mm` front lip) so tightening the rear
   screws never loads the glass. A bottom alignment boss (`x = ±14, z =
-  31.05..45.50`, below the bump) carries **2× `Ø3.0 × 20 mm` steel dowels**
+  34.05..48.50`, below the bump) carries **2× `Ø3.0 × 20 mm` steel dowels**
   (`Ø3.20` bores), paired with a hidden `4.0 mm` Y-step lap in the top bezel
-  beam (`z = 163.65..165.75`). No closure magnets are needed.
+  beam (`z = 166.65..168.75`). No closure magnets are needed.
 - **Mounting:** four **M4 × 6 mm CSK** screws (`90°` countersinks flush in
   the `2.40 mm` rear wall, `3.60 mm` thread engagement into the panel's `5.0 mm`
   M4 holes on `75 × 60 mm` — separate from the Pi mount whose removable
@@ -839,13 +840,13 @@ Modelled in [`src/screen.scad`](src/screen.scad). The panel is a `308 x 132 x
   blind `Ø4.2 × 5.2 mm` M3 heat-set insert bores (`0.80 / 1.30 mm` closed rear
   skin), with three-zone barrel/shaft reliefs cleared across **0..125°** service
   swing (plus enclosed `y = 29.80..31.60` rear clearance pockets for the
-  `BASE_BRK` M2.5 screw heads). Stepping the rear bump-depth shell down at `scr_rear_top_z = 155.0`
+  `BASE_BRK` M2.5 screw heads). Stepping the rear bump-depth shell down at `scr_rear_top_z = 158.0`
   clears the body rail cleanly to **125°**, while sloped shoulder risers
   across `|x| = [66.5, 108.0]` (`scr_shoulder_ramp_y0 = 36.40` to
-  `y_scr_panel0 = 43.54`, `z = 155.0..165.75`) connect both shoulder roofs
+  `y_scr_panel0 = 43.54`, `z = 158.0..168.75`) connect both shoulder roofs
   directly up into the top bezel without sacrificing the `125°` swing.
 - **Bump top (open pocket):** an open `133.0 mm` pocket (`x = ±66.5, z =
-  147.0..165.75`) framed by `2.40 mm` side cheeks leaves the entire top face of
+  150.0..168.75`) framed by `2.40 mm` side cheeks leaves the entire top face of
   the bump unobstructed for OSD buttons, speaker grilles, and the `3.5 mm`
   headphone jack.
 - **Finger pull notches:** two symmetric enclosed bottom-rear recesses
@@ -856,9 +857,9 @@ Modelled in [`src/screen.scad`](src/screen.scad). The panel is a `308 x 132 x
   steel dowels and the front bezel intact).
 - **USB-C (Option A crossing):** straight plug with a `Ø5.0 mm` round cable
   turns inside the `88.75 × 46.675 × 11.34 mm` left void (`x = +65.25, z =
-  78.025`) and exits through a `10.5 × 14.0 mm` vertical slot in `screen_left`
-  (`x = 110.5..121.0, z = 138.5..152.5`), aligned with `cover_left` and
-  `divider` below the left hinge barrel (`z = 156.28`).
+  81.025`) and exits through a `10.5 × 14.0 mm` vertical slot in `screen_left`
+  (`x = 110.5..121.0, z = 141.5..155.5`), aligned with `cover_left` and
+  `divider` below the left hinge barrel (`z = 159.28`).
 
 ### Bezels and the front lip
 
@@ -909,25 +910,25 @@ The Framework power button lives on the input cover, which this build does not
 use. Pin 44 (`SWITCH`) of the input cover connector is the power button line,
 so a `6.0 x 6.0 x 5.0 mm` momentary tactile microswitch (`5.0 mm` includes
 actuator; leads oriented fore-and-aft along Y) is mounted in the
-top-right rail (`x = -65.0`, `y = 9.25`, `z = 165.75`, aligned in Y with the
+top-right rail (`x = -65.0`, `y = 9.25`, `z = 168.75`, aligned in Y with the
 top exhaust vents): a `Ø6.0 mm` printed cap (`body_pwr_cap.stl`, `Ø7.8 mm`
 retaining brim `1.20 mm` thick, `3.15 mm` tall) slides in horizontally along the front-loading
 `8.40 x 4.35 mm` cap channel (`+1.20 mm` vertical clearance above a `2.30 mm`-walled
 `6.40 x 6.40 mm` switch pocket, leaving `5.20 mm` nominal / `5.45 mm` max vertical
-switch space above the `z = 156.70` shelf) and lifts into a `Ø6.50 mm` bore with a
+switch space above the `z = 159.70` shelf) and lifts into a `Ø6.50 mm` bore with a
 `1.0 mm x 45°` finger dish, sitting `0.70 mm` sub-flush while pressing the switch
-against a `2.40 mm`-thick solid printed backstop shelf (`z = 156.70`) slotted
+against a `2.40 mm`-thick solid printed backstop shelf (`z = 159.70`) slotted
 (`3.00 mm`) continuously into `board_cav`. A stepped front-loading retainer plug
 (`body_pwr_retainer.stl`, tightened to `8.20 × 6.45 mm` body with four tapered
-`±X` side friction ribs reaching `8.44 mm` and a `45°` front-bottom extraction
-bevel) slides along the `1.35 mm` top-flange floor ledges
-above `pack_cav_z[1]` (`z = 155.35`), traps the switch body while clearing the
+`±X` side friction ribs reaching `8.44 mm` and a top-front cap-side extraction
+hook recess) slides along the `1.35 mm` top-flange floor ledges
+above `pack_cav_z[1]` (`z = 158.35`), traps the switch body while clearing the
 cap brim, and stays seated on its own while locking positively behind `cover_right` without glue or
 modifications to `divider` or `cover_right`.
 
 ### 2. Cable routing - keyboard and display both done
 
-**Keyboard: modelled.** Lower-left bay at `z 73.41` inside the front-open
+**Keyboard: modelled.** Lower-left bay at `z 74.91` inside the front-open
 left port pocket (`23.55 mm` past PCB, plus `20.55 mm` thinned board strip),
 down into the open-top base trench (`x 103.5..130.5, y 2.40..78.89, z 3.10..13.55`,
 with an inset upper flange notch `x 104.5..128.9` opening through `pack_cav` at
@@ -936,14 +937,14 @@ with an inset upper flange notch `x 104.5..128.9` opening through `pack_cav` at
 completely sealed), and straight up into the left tray crossing (`y 58.19..78.89`,
 outer tray face sealed) and open-top tray trough. Prints upward with zero overhang.
 
-**Display: modelled (Option A).** Upper-left bay at `x +113.45, z 114.01`,
+**Display: modelled (Option A).** Upper-left bay at `x +113.45, z 115.51`,
 up the clear strip through `divider`'s open top-left corner notch
-(`x 111.0..120.6, z 140.0..154.95`, `9.6 x 14.95 mm`), straight across
-`cover_left`'s open-top U-notch (`9.5 mm` wide at `x 111.0..120.5, z 138.5..154.5`)
-and `screen_left`'s vertical slot (`10.5 x 14.0 mm` at `x 110.5..121.0, z 138.5..152.5`)
+(`x 111.0..120.6, z 143.0..157.95`, `9.6 x 14.95 mm`), straight across
+`cover_left`'s open-top U-notch (`9.5 mm` wide at `x 111.0..120.5, z 141.5..157.5`)
+and `screen_left`'s vertical slot (`10.5 x 14.0 mm` at `x 110.5..121.0, z 141.5..155.5`)
 just below
 the left hinge barrel, and into the `88.75 x 46.675 x 11.34 mm` void beside
-the bump to plug straight into the panel (`x +65.25, z 78.025`).
+the bump to plug straight into the panel (`x +65.25, z 81.025`).
 
 Bluetooth is not an escape for the keyboard: you cannot get into the BIOS
 with it.
@@ -967,7 +968,7 @@ and `13_5_hinge_R_assy.stp` plus the dimensioned PDFs:
   (`1.20 mm` inset into `body_t = 28.80`):
 
       land (pocket floor)   y = 29.80 - 2.20 = 27.60 (L/R symmetric)
-      bolt row              z = 158.675 - 18.55 = 140.125
+      bolt row              z = 161.675 - 18.55 = 143.125
 
 - Full 5 mm heat-set inserts sit in **27.6 mm of solid rail** (`22.6 mm` behind
   them), eliminating the 7 mm thin web entirely.
@@ -1101,7 +1102,7 @@ back instead of down into the ledge. The only relief left is for the knuckle,
 `4.20` instead of `11.95`, and both holes land on solid ledge with `3.70` to spare.
 
 It costs rake: the tray lands on the axis height rather than half a thickness
-below it, so it tips **`5.11°` (`95.11°` swing, `~6.46°` with the K3's own `2.75 mm` if sloped forward)**. Still a normal keyboard angle, and the cheapest of the ways out.
+below it, so it tips **`5.01°` (`95.01°` swing, `~6.36°` with the K3's own `2.75 mm` if sloped forward)**. Still a normal keyboard angle, and the cheapest of the ways out.
 
 Because the closed hinge leaves sit `4.15 mm` apart (`±2.075 mm` from the pivot axis to their facing faces), both the base leaf (ledge top) and moving leaf (`kbd_tray` bottom face) sit in **3.575 mm recesses** (`2.075 mm` half-gap + `1.5 mm` leaf thickness) so the folded tray can still sit flat on the ledge, and the cable routes internally from the open-top base trench (`y 2.40..78.89`) straight up into `tray_left`'s bottom crossing (`y 58.19..78.89`), keeping the front faces of both base and tray completely sealed.
 
@@ -1156,25 +1157,24 @@ Both the exhaust duct and the right-hand bay cutouts are now modelled:
   (`|x| = 122.0..144.5`, `1.00 mm` protrusion / `28.80 mm` tip-to-tip at
   `y = 11.385..12.605` with `45°` support-free lower bevel and `1.50 mm` X
   lead-in ramps retaining cards in Y), **rear-open bay windows** (`x [-146.92, -129.00]`,
-  `y [0, 6.435]`, `r = 3.0 mm` inboard corners, exposing `18.92 mm` / `59%` of
-  each `32 mm` card for visual check and finger push-out while leaving `27.0 mm`
+  `y [0, 6.435]`, `r = 3.0 mm` inboard corners) with **middle-half inboard finger-grip
+  extensions** (`15.40 mm` centered in Z extending to `x = -115.92`, `r = 4.0 mm` corners,
+  flush with the inner end of each `32 mm` card while leaving `13.92 mm`
   to the intake vents at `x = -102.0`), and a `12 mm` inboard cradle (`x [-129.00, -117.00]`)
-  — stopping the rear cutouts flush at `-board_cav_x` so `board_cav`'s rear
-  plenum wall and the entire cradle stay closed from behind (backed across the
-  full window by the solid `13.1 mm` front rail beam) — opening into
-  **one connected rear-open outer step** (flat shelf `z [56.36, 131.06]`,
-  `y [0, 20.00]`; outer lip `z [53.36, 134.06]`, `outer_lip_y1 = 23.00`,
+  — keeping the top and bottom quarters of `board_cav`'s rear plenum wall and cradle closed from behind — opening into
+  **one connected rear-open outer step** (flat shelf `z [57.86, 132.56]`,
+  `y [0, 20.00]`; outer lip `z [54.86, 135.56]`, `outer_lip_y1 = 23.00`,
   `6.0 mm` outer corner radius), swept continuously around the top, front-beam,
   and bottom edges (`r_in = 1.5 mm` inner concave, `r_out = 3.0 mm` outer
   convex, `1.0 mm` proud card lip), carried straight through the rear face
   while keeping the **`8.8 mm` front rail beam** (`5.80 mm` outer flat face,
-  `13.1 mm` front rail backing in front of the bay guides; `2.87 mm` below the
+  `13.1 mm` front rail backing in front of the bay guides; `4.37 mm` below the
   display hinge flange and `2.37 mm` clear of the front-open rounded `26.5 mm`
   M.2 WiFi pocket (`r = 2.5 mm`, hidden behind the closed screen, providing
   direct front access to the M2 boss and U.FL snaps)).
 - **Exhaust ducting.** Integral baffle walls (`x [19.8, 22.2]` and `[91.0, 93.4]`)
-  and a rear-plenum recirculation blocker (`z 143.49..145.89, y <= 8.70`,
-  `1.50 mm` clear of the real `z 141.99` exhaust shroud) now
+  and a rear-plenum recirculation blocker (`z 144.99..147.39, y <= 8.70`,
+  `1.50 mm` clear of the real `z 143.49` exhaust shroud) now
   channel exhaust air from the three outlets straight through six matched top
   slots. Intake air still shares the full rear plenum.
 
