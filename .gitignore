@@ -6,6 +6,9 @@
 __pycache__/
 *.py[cod]
 
+# Local slicer project files
+*.3mf
+
 # OS / editor artifacts
 .DS_Store
 *~
